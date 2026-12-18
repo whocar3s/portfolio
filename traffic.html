@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly traffic forecasting – Paula Paez</title>
+<meta name="description" content="Forecasting hourly traffic on the I-94 interstate 24 hours ahead with LightGBM, evaluated on future data.">
+<link rel="alternate" hreflang="es" href="es/traffic.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="traffic.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/traffic.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Hourly traffic forecasting</h1>
+<p class="kind">Started as an academic team project; this is my reworked version</p>
+<p class="lede">Forecasting how many vehicles will pass an interstate each hour, one day ahead.</p>
+<p class="stack">Python, pandas, scikit-learn, LightGBM</p>
+<dl class="brief"><dt>Question</dt><dd>How much traffic will there be tomorrow at each hour?</dd><dt>What I did</dt><dd>I cleaned six years of data, built calendar and weather features, and tested the models only on the future.</dd><dt>What I found</dt><dd>45% less error than assuming next week will repeat this one, and a hidden flaw in my own first version.</dd></dl>
+<section>
+<h2>The problem and the data</h2>
+<p>A transportation agency can plan staff, roadworks and signals better if it knows tomorrow’s traffic. I used the Metro Interstate Traffic Volume dataset from UCI: 48,204 records from 2012 to 2018 on the I-94 between Minneapolis and St Paul.</p>
+<p>The data was messier than it looked. 7,629 rows were repeated hours, one per weather condition, and 11,976 hours were missing, including a gap of about 10 months.</p>
+<figure><a href="images/traffic-profile.png"><img src="images/traffic-profile.png" width="1089" height="429" loading="lazy" alt="Median vehicles per hour for weekdays, weekends and holidays"></a><figcaption><strong>How to read it:</strong> each line is a typical day. Weekdays have two peaks, going to and returning from work. Holidays behave like weekends.</figcaption></figure>
+</section>
+<section>
+<h2>Step by step</h2>
+<ol><li><strong>Clean.</strong> One row per hour. Missing traffic stays missing: I do not invent it.</li><li><strong>Build features.</strong> Hour, day, holidays, weather, and the traffic at the same hour one day, two days and one week before.</li><li><strong>Set a bar.</strong> The rule “the same as one week ago” costs nothing. A model is only useful if it beats it.</li><li><strong>Compare.</strong> Ridge, Random Forest and LightGBM, trained on the older 80% and tested on the last ten months.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concept</span> What is LightGBM?</h3>
+<p>It builds hundreds of small decision trees, one after another. A tree asks simple questions, such as “is it after 6 am?” or “is it a holiday?”, and each new tree corrects the mistakes of the previous ones.</p>
+</aside>
+</section>
+<section>
+<h2>Why the test matters as much as the model</h2>
+<p>To know whether a model works, part of the data is hidden during training and used later as an exam. How that part is chosen changes the grade.</p>
+<div class="demo">
+<h3>Try it: three ways to set the exam</h3>
+<p>Each square is an hour, in order. Blue hours are for studying and yellow hours are the exam. The squares are a sketch; the errors are the real results with the same Random Forest.</p>
+<div class="seg" id="split" role="group" aria-label="Type of split"><button type="button" data-v="a" aria-pressed="true">Random, raw data</button><button type="button" data-v="b" aria-pressed="false">Random, clean data</button><button type="button" data-v="c" aria-pressed="false">In order of time</button></div>
+<div id="cells" aria-hidden="true"></div><p class="big"><span id="split-v"></span></p><p id="split-msg" class="msg" aria-live="polite"></p>
+</div>
+<aside class="concept"><h3><span class="ctag">Concept</span> Data leakage</h3>
+<p>It happens when the model sees in training something it would not know in real life. It is like studying with the answers to the exam: the grade is excellent and means nothing. In my first version, about 24% of the test rows had an exact copy in training.</p>
+</aside>
+</section>
+<section>
+<h2>Results</h2>
+<table class="results">
+<thead><tr><th>Model</th><th>Error (RMSE, vehicles per hour)</th></tr></thead>
+<tbody>
+<tr><td>Always the average</td><td class="num">1,960</td></tr>
+<tr><td>Same as one week ago</td><td class="num">662</td></tr>
+<tr><td>Ridge</td><td class="num">464</td></tr>
+<tr><td>Random Forest, calendar and weather only</td><td class="num">397</td></tr>
+<tr><td>LightGBM with all features</td><td class="num">364</td></tr>
+</tbody>
+</table>
+<aside class="concept"><h3><span class="ctag">Concept</span> How to read the RMSE</h3>
+<p>It is the typical size of the error, in the same unit as the data. Large mistakes weigh more than small ones. Lower is better.</p>
+</aside>
+<p>In total, the final model misses by 6.5% of the traffic volume and explains 97% of its variation (R² 0.966).</p>
+<figure><a href="images/traffic-week.png"><img src="images/traffic-week.png" width="1309" height="429" loading="lazy" alt="One week in January 2018: actual traffic, the model and the one-week-ago rule"></a><figcaption><strong>How to read it:</strong> black is what happened and blue is what the model predicted a day before. On Monday the 15th, a holiday, the simple rule (orange) expects a normal workday and fails; the model does not.</figcaption></figure>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul><li>I used the observed weather. In real use it would be a forecast, so the error would be somewhat higher.</li><li>Snow and holidays are the weak points: the 8 worst days of the test period all had snow.</li><li>The best models are close to each other, and I have not tested whether the differences are statistically significant.</li></ul>
+</section>
+<section>
+<h2>What I learned</h2>
+<p>The calendar does almost all the work. Removing it raises the error by 105 vehicles per hour, while removing the weather adds 14 and removing past traffic adds 7. Cleaning the data and setting an honest exam mattered as much as choosing the model.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

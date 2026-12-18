@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravedad de accidentes viales – Paula Paez</title>
+<meta name="description" content="Estimar la gravedad de accidentes viales con datos desbalanceados y encontrar la fuga que inflaba los primeros resultados.">
+<link rel="alternate" hreflang="en" href="../accident-severity.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../accident-severity.html" lang="en" hreflang="en">English</a><a href="accident-severity.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Gravedad de accidentes viales</h1>
+<p class="kind">Proyecto académico, rehecho después</p>
+<p class="lede">Estimar qué tan grave es un accidente con la información disponible al reportarlo.</p>
+<p class="stack">Python, scikit-learn, XGBoost, LightGBM</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Puede un reporte revelar qué accidentes son los más graves?</dd><dt>Qué hice</dt><dd>Descubrí que las filas no eran accidentes sino vehículos, corregí la evaluación y comparé varios modelos.</dd><dt>Qué encontré</dt><dd>No clasifica bien caso por caso, pero ayuda a decidir qué revisar primero.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Los datos tienen 12.316 registros de Adís Abeba, marcados como leves, graves o fatales. Solo el 1,3 % es fatal.</p>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Por qué un 85 % de acierto puede no servir</h3>
+<p>Cerca del 85 % de los registros son leves. Un modelo que siempre responda «leve» acertaría el 85 % de las veces sin detectar un solo caso grave. Con clases tan desiguales, importa cuántos casos graves se encuentran.</p>
+</aside>
+</section>
+<section>
+<h2>¿Qué es una fila?</h2>
+<p>El hallazgo más importante salió de mirar la tabla. Había filas seguidas con la misma hora y condiciones en las que solo cambiaba el vehículo. Las 12.316 filas son unos 6.500 accidentes, y dos de cada tres ocupan más de una fila.</p>
+<p>Si esas filas se reparten al azar, el mismo accidente queda en el entrenamiento y en el examen. El modelo lo reconoce en vez de aprender.</p>
+<figure><a href="images/accidents-leakage.png"><img src="images/accidents-leakage.png" width="979" height="363" loading="lazy" alt="Cuatro métricas, todas más altas con validación fila a fila"></a><figcaption><strong>Cómo leerla:</strong> las barras más altas parecen mejores, pero las grises están infladas por accidentes repetidos. Las azules son el resultado honesto del mismo modelo.</figcaption></figure>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>Reconstruir los accidentes</strong> y dejar cada uno completo en el entrenamiento o completo en el examen.</li><li><strong>Quitar las respuestas.</strong> Excluí los datos sobre las víctimas, porque describen el desenlace.</li><li><strong>Tratar el desbalance.</strong> Comparé darle más peso a los casos raros con crear casos sintéticos. Los pesos funcionaron mejor.</li><li><strong>Medir la duda.</strong> Con tan pocos casos fatales, reporto intervalos de confianza.</li></ol>
+</section>
+<section>
+<h2>Resultados</h2>
+<table class="results">
+<thead><tr><th>Modelo final, con 1.302 accidentes nunca vistos</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Macro-F1</td><td class="num">0,385 (IC 95 %: 0,367–0,405)</td></tr>
+<tr><td>Casos graves detectados</td><td class="num">29 %</td></tr>
+<tr><td>Casos fatales detectados como fatales</td><td class="num">0 %</td></tr>
+</tbody>
+</table>
+<p>Como clasificador es débil. Como forma de poner prioridades, ayuda.</p>
+<div class="demo">
+<h3>Pruébalo: qué revisar primero</h3>
+<p>Supón que solo hay tiempo para revisar una parte de los reportes. ¿Cuántos casos graves o fatales encuentras? Cada cuadro es el 1 % de ellos. Resultados reales del conjunto de prueba.</p>
+<div class="seg" id="top" role="group" aria-label="Reportes revisados"><button type="button" data-v="10" aria-pressed="true">Revisar 10 %</button><button type="button" data-v="20" aria-pressed="false">Revisar 20 %</button><button type="button" data-v="30" aria-pressed="false">Revisar 30 %</button></div>
+<div id="dots" aria-hidden="true"></div><p id="top-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Con solo 158 registros fatales, ningún modelo separó de forma confiable los accidentes fatales como clase propia.</li><li>Los accidentes se reconstruyeron a partir de filas seguidas, así que unos pocos pueden estar mal agrupados.</li><li>Los datos son de una sola ciudad, así que pueden no aplicar en otro lugar.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>Mis primeros resultados parecían excelentes y estaban mal por dos razones: primero, porque creé casos sintéticos antes de dividir los datos; después, porque había filas del mismo accidente en ambos lados. Ahora reviso qué representa una fila antes de entrenar, y un resultado demasiado bueno lo trato como algo por investigar.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda en línea para Joryan Bags – Paula Paez</title>
+<meta name="description" content="Front-end de una tienda en línea hecha con Angular y Tailwind CSS para una marca colombiana de bolsos.">
+<link rel="alternate" hreflang="en" href="../joryan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../joryan.html" lang="en" hreflang="en">English</a><a href="joryan.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Tienda en línea para Joryan Bags</h1>
+<p class="kind">Proyecto con cliente real, en un equipo de cinco, feb – may 2025</p>
+<p class="lede">Una tienda en línea para una marca colombiana de bolsos, del diseño en Figma al carrito y el pago.</p>
+<p class="stack">Angular 19, TypeScript, Tailwind CSS, Angular Material, Figma, Git</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Cómo puede una marca de bolsos vender en línea, desde cualquier pantalla?</dd><dt>Qué hice</dt><dd>Construí páginas y componentes de la tienda y los adapté a celular, tableta y computador.</dd><dt>Qué encontré</dt><dd>Una tienda con catálogo, buscador, carrito y pago, que el equipo publicó en la web.</dd></dl>
+<section>
+<h2>La página de inicio</h2>
+<p>El inicio muestra las categorías, los más comprados y bolsos destacados. En el celular, las mismas piezas se apilan en una sola columna.</p>
+<figure><a href="../images/joryan-home.jpg"><img src="../images/joryan-home.jpg" width="1741" height="1340" loading="lazy" alt="Página de inicio de la tienda en computador y en celular"></a><figcaption>El inicio en computador (izquierda) y en celular (derecha).</figcaption></figure>
+</section>
+<section>
+<h2>Un recorrido corto</h2>
+<p>Del inicio al catálogo: filtrarlo y ordenarlo, abrir un producto, buscar otro y agregarlo al carrito.</p>
+<figure><video controls muted playsinline preload="none" poster="../images/joryan-poster.jpg" width="1280" height="800"><source src="../images/joryan-tour.mp4" type="video/mp4"></video><figcaption>El código original de la tienda, funcionando con productos de ejemplo. El video no tiene sonido.</figcaption></figure>
+</section>
+<section>
+<h2>Mi parte</h2>
+<p>Éramos cinco personas. Un compañero construyó el servidor y los pagos; mi trabajo fue en el front-end:</p>
+<ul><li><strong>Páginas:</strong> producto, carrito, pago, confirmación de compra, cuenta de usuario y términos y condiciones.</li><li><strong>Catálogo:</strong> el panel de filtros, con rango de precios y categorías, y la distribución de los productos.</li><li><strong>Buscador:</strong> sugerencias que aparecen mientras se escribe.</li><li><strong>Diseño responsivo:</strong> adaptar toda la tienda, desde el inicio hasta el panel de administración.</li><li><strong>Administración:</strong> mejoras al formulario para editar productos e inventario.</li></ul>
+<p>Cada cambio iba en su propia rama de Git y entraba al proyecto con un pull request.</p>
+</section>
+<section>
+<h2>Una página, tres pantallas</h2>
+<div class="demo">
+<h3>Pruébalo: cambia de pantalla</h3>
+<p>Esta es la página de producto en tres anchos. Fíjate en dónde quedan la foto, el precio y los productos relacionados.</p>
+<div class="seg" id="dev" role="group" aria-label="Pantalla"><button type="button" data-v="desktop" aria-pressed="true">Computador</button><button type="button" data-v="tablet" aria-pressed="false">Tableta</button><button type="button" data-v="phone" aria-pressed="false">Celular</button></div>
+<img id="dev-img" data-base="../images/" src="../images/joryan-desktop.jpg" width="1280" height="1270" alt="Página de producto de la tienda"><p id="dev-msg" class="msg" aria-live="polite"></p>
+</div>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Diseño responsivo</h3>
+<p>La página es la misma; lo que cambia es cómo se acomodan sus piezas. En ciertos anchos, llamados puntos de quiebre, las columnas pasan a ser filas. En Tailwind, una lista de productos se puede escribir como «una columna, dos desde 640 píxeles y cuatro desde 1.024».</p>
+</aside>
+<figure><a href="../images/joryan-phones.jpg"><img src="../images/joryan-phones.jpg" width="1230" height="1500" loading="lazy" alt="Páginas de producto, carrito y pago en un celular"></a><figcaption>Producto, carrito y pago en un celular.</figcaption></figure>
+</section>
+<section>
+<h2>Dos ideas detrás de la interfaz</h2>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Componentes</h3>
+<p>Son piezas reutilizables, como bloques de construcción. La tarjeta de producto se escribe una vez y aparece en el catálogo y en los productos relacionados. Al corregirla en un lugar, se corrige en todos.</p>
+</aside>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Esqueletos de carga</h3>
+<p>Mientras los productos llegan del servidor, la página muestra figuras grises donde van a quedar. La espera se siente más corta y nada salta de lugar. Se ven en el video al cambiar el filtro. Los creó un compañero y yo los ajusté para que coincidieran con el diseño final.</p>
+</aside>
+</section>
+<section>
+<h2>Qué mejoraría</h2>
+<ul><li>En el celular, los filtros ocupan casi una pantalla antes del primer producto. Los pondría detrás de un botón.</li><li>En el pago, un total aparece sin separador de miles. El formato de los precios debería estar en un solo lugar.</li><li>La tienda ya no está en línea, por eso aquí se muestra con datos de ejemplo.</li></ul>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

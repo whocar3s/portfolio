@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike sharing demand forecasting – Paula Paez</title>
+<meta name="description" content="Forecasting next-day bike rentals in Washington D.C. by combining SARIMAX and LightGBM.">
+<link rel="alternate" hreflang="es" href="es/bike-sharing.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="bike-sharing.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/bike-sharing.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Bike sharing demand forecasting</h1>
+<p class="kind">Started as an academic project with a classmate; this is my reworked version</p>
+<p class="lede">Forecasting each night how many bikes will be rented the next day in Washington D.C.</p>
+<p class="stack">Python, pandas, statsmodels, LightGBM</p>
+<dl class="brief"><dt>Question</dt><dd>How many bikes will be needed tomorrow?</dd><dt>What I did</dt><dd>I compared simple rules, statistical models and machine learning on exactly the same question.</dd><dt>What I found</dt><dd>Averaging two different models works best: a 10.9% error over four months.</dd></dl>
+<section>
+<h2>The problem and the data</h2>
+<p>An operator needs tomorrow’s demand to move bikes between stations and plan staff. I used the UCI Bike Sharing dataset: two years of Capital Bikeshare rentals (2011 and 2012), with 17,379 hourly records, weather and calendar.</p>
+<figure><a href="images/bike-hourly.png"><img src="images/bike-hourly.png" width="1500" height="449" loading="lazy" alt="Rentals by hour on working days and on weekends"></a><figcaption><strong>How to read it:</strong> the line is the average and the shaded band is where half of the days fall. On working days people ride to work; on weekends they ride for leisure around midday.</figcaption></figure>
+</section>
+<section>
+<h2>What drives demand</h2>
+<p>One advantage of the statistical model is that it can be read. These are the effects it estimated.</p>
+<div class="demo">
+<h3>Try it: change the weather</h3>
+<p>Move the temperature and change the sky. The result compares that day with a clear 20 °C weekend day, with everything else equal. It uses the coefficients of my SARIMAX model.</p>
+<label class="ctl" for="temp"><span>Temperature</span><output id="temp-o" for="temp"></output><input type="range" id="temp" min="0" max="35" step="1" value="20"></label>
+<div class="seg" id="sky" role="group" aria-label="Sky"><button type="button" data-v="0" aria-pressed="true">Clear</button><button type="button" data-v="-0.10" aria-pressed="false">Cloudy</button><button type="button" data-v="-0.75" aria-pressed="false">Rain</button></div>
+<div class="seg" id="wd" role="group" aria-label="Type of day"><button type="button" data-v="0" aria-pressed="true">Weekend</button><button type="button" data-v="0.07" aria-pressed="false">Working day</button></div>
+<p class="big"><span id="bike-v"></span></p><div class="bar"><i id="bike-b"></i></div><p id="bike-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Step by step</h2>
+<ol><li><strong>Same question for everyone.</strong> Each model predicts one day ahead, using only past demand up to the day before.</li><li><strong>Statistical models.</strong> ARIMA, then SARIMA with the weekly pattern, then SARIMAX with weather and calendar.</li><li><strong>Machine learning.</strong> An hourly LightGBM whose 24 predictions are added up. It predicts demand relative to the last week, because rentals grew 65% in a year and trees cannot predict levels they have never seen.</li><li><strong>One final exam.</strong> I chose the models with July and August 2012 and tested them once on the next 122 days.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concept</span> Reading the name SARIMAX</h3>
+<p><strong>ARIMA</strong> predicts a series from its own past. The <strong>S</strong> adds a pattern that repeats, here every 7 days. The <strong>X</strong> adds outside information, such as temperature or holidays.</p>
+</aside>
+</section>
+<section>
+<h2>Results</h2>
+<table class="results">
+<thead><tr><th>Model</th><th>Error (% of total rentals)</th></tr></thead>
+<tbody>
+<tr><td>Same weekday last week</td><td class="num">23.3%</td></tr>
+<tr><td>Same as yesterday</td><td class="num">16.1%</td></tr>
+<tr><td>SARIMA</td><td class="num">15.7%</td></tr>
+<tr><td>SARIMAX with weather and calendar</td><td class="num">13.1%</td></tr>
+<tr><td>LightGBM</td><td class="num">11.9%</td></tr>
+<tr><td>Average of LightGBM and SARIMAX</td><td class="num">10.9%</td></tr>
+</tbody>
+</table>
+<p>The combined model misses by about 620 rentals a day.</p>
+<aside class="concept"><h3><span class="ctag">Concept</span> Why average two models?</h3>
+<p>Because they fail in different directions. In the test, LightGBM overestimated by 6% and SARIMAX underestimated by 1%. When two errors point opposite ways, averaging cancels part of them.</p>
+</aside>
+<figure><a href="images/bike-forecast.png"><img src="images/bike-forecast.png" width="1500" height="507" loading="lazy" alt="Actual rentals and forecasts from September to December 2012"></a><figcaption><strong>How to read it:</strong> the closer a line is to the black one, the better. The drop to almost zero at the end of October is Hurricane Sandy, when the system shut down. No model could know that.</figcaption></figure>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul><li>I used the observed weather as if it were a perfect forecast. Without any weather, LightGBM’s error rises from 11.9% to 15.2%.</li><li>Holidays are hard to predict (about 28% error), because there are only two years of data.</li><li>It works for daily operations, not for monthly planning: at 30 days the error is between 19% and 26%.</li></ul>
+</section>
+<section>
+<h2>What I learned</h2>
+<p>In the first version, machine learning seemed to win by a huge margin. The comparison was unfair: that model saw the previous hour of the same day it was predicting, while the statistical model forecast 30 days blind. Once every model solved the same problem, the advantage was real but much smaller.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

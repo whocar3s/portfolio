@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconocimiento de placas – Paula Paez</title>
+<meta name="description" content="Proyecto de grado: detectar, leer y verificar placas de vehículos con YOLOv8, OCR y TensorFlow Lite.">
+<link rel="alternate" hreflang="en" href="../alpr.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../alpr.html" lang="en" hreflang="en">English</a><a href="alpr.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Reconocimiento de placas</h1>
+<p class="kind">Proyecto de grado</p>
+<p class="lede">Un sistema que encuentra la placa de un vehículo en una imagen, la lee y la consulta en una base de datos de vehículos reportados.</p>
+<p class="stack">Python, YOLOv8, Tesseract OCR, TensorFlow Lite, SQL, REST API, Raspberry Pi</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Puede un dispositivo pequeño reconocer vehículos reportados a partir de imágenes de cámara?</dd><dt>Qué hice</dt><dd>Encadené tres pasos: encontrar la placa, leer sus caracteres y consultarla en una base de datos.</dd><dt>Qué encontré</dt><dd>Encontrar la placa está casi resuelto. Lo difícil es leerla: el 78 % de las placas sale completamente bien.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Comparar vehículos con una lista de placas reportadas es lento cuando lo hace una persona a simple vista. El objetivo era un prototipo que lo hiciera automáticamente y fuera lo bastante liviano para correr en una Raspberry Pi en vez de un servidor.</p>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>Detectar.</strong> Un modelo YOLOv8n, entrenado durante 50 épocas, marca dónde está la placa en la imagen.</li><li><strong>Leer.</strong> Se recorta la placa y Tesseract OCR la convierte en texto. Repito la lectura con varios filtros de imagen y combino las respuestas por votación.</li><li><strong>Verificar.</strong> El texto se consulta en la base de datos a través de una API REST.</li><li><strong>Reducir.</strong> Exporté el modelo a TensorFlow Lite (float16 e INT8) y NCNN, formatos pensados para dispositivos pequeños, y comparé su velocidad.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Detectar no es leer</h3>
+<p>Un detector responde «¿dónde está la placa?» y devuelve un recuadro, como el marco amarillo de mi nombre en la página de inicio. El reconocimiento óptico de caracteres (OCR) responde «¿qué dice?». Son modelos distintos y fallan por razones distintas.</p>
+</aside>
+<div class="demo">
+<h3>Pruébalo: por qué ayuda votar</h3>
+<p>Tres filtros leen la misma placa, ABC 128. Haz clic en un carácter para que ese filtro lo lea mal y observa la votación. Es una ilustración simplificada, no una salida del sistema.</p>
+<div id="vote"></div><p id="vote-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Resultados</h2>
+<table class="results">
+<thead><tr><th>Medida</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Precisión / exhaustividad de la detección</td><td class="num">0,999 / 1,0</td></tr>
+<tr><td>mAP50 de la detección</td><td class="num">0,995</td></tr>
+<tr><td>mAP50-95 de la detección</td><td class="num">0,862</td></tr>
+<tr><td>Placas completas leídas bien</td><td class="num">78 % (76 de 97)</td></tr>
+<tr><td>Caracteres leídos bien</td><td class="num">89,5 %</td></tr>
+<tr><td>Tamaño del modelo, TensorFlow Lite INT8</td><td class="num">3 MB</td></tr>
+</tbody>
+</table>
+<p>La detección se midió con 104 imágenes de validación y el OCR con 97 placas amarillas.</p>
+<aside class="concept"><h3><span class="ctag">Concepto</span> ¿Qué es el mAP50?</h3>
+<p>Califica un detector de 0 a 1. Un recuadro cuenta como correcto cuando se superpone con la placa real al menos en un 50 %. El mAP50-95 es más estricto: también exige recuadros cada vez más ajustados, y por eso es más bajo.</p>
+</aside>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Las imágenes de validación se parecen a las de entrenamiento. No he probado cámaras, ángulos ni iluminación muy distintos.</li><li>Cerca de 1 de cada 5 placas todavía tiene al menos un carácter mal leído.</li><li>La velocidad se midió en una CPU de Colab, no en la propia Raspberry Pi.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<ul><li>Una cadena es tan fuerte como su paso más débil. Aquí es el OCR.</li><li>Un modelo más pequeño no siempre es más rápido: la versión INT8 (3 MB) tardó unos 122 ms por imagen, frente a 95 ms de la float16.</li></ul>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

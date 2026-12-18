@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificación de piezas industriales – Paula Paez</title>
+<meta name="description" content="Reconocer 10 tipos de piezas industriales en imágenes con transfer learning y una red pequeña entrenada desde cero.">
+<link rel="alternate" hreflang="en" href="../industrial-parts.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../industrial-parts.html" lang="en" hreflang="en">English</a><a href="industrial-parts.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Clasificación de piezas industriales</h1>
+<p class="kind">Empezó como un examen de la universidad; esta es mi versión rehecha</p>
+<p class="lede">Reconocer 10 tipos de piezas industriales en imágenes, con redes preentrenadas y una pequeña entrenada desde cero.</p>
+<p class="stack">Python, TensorFlow, Keras, scikit-learn, EfficientNet, VGG16, InceptionV3</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Puede un computador saber qué pieza pasa frente a una cámara?</dd><dt>Qué hice</dt><dd>Preparé las imágenes, reutilicé redes entrenadas con millones de fotos y las comparé con una pequeña hecha por mí.</dd><dt>Qué encontré</dt><dd>99,6 % de acierto en imágenes sintéticas. Prepararlas bien importó más que elegir la red.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Identificar una pieza automáticamente permite clasificar, contar y detectar piezas fuera de lugar. El conjunto tiene 100.000 imágenes sintéticas: renders 3D de 10 piezas sobre fondo gris. Muchas son diminutas, de unos 40 píxeles de ancho en una imagen de 224.</p>
+</section>
+<section>
+<h2>Preparar las imágenes</h2>
+<p>Como el fondo es uniforme, un programa puede encontrar dónde está la pieza y recortar alrededor, sin necesidad de etiquetas. También tuve que entregarle a cada red los colores en la escala con la que fue entrenada.</p>
+<div class="demo">
+<h3>Pruébalo: la misma red, mejores imágenes</h3>
+<p>La red siempre es InceptionV3. Solo cambia la preparación. Resultados con 2.000 imágenes de prueba.</p>
+<div class="seg" id="prep" role="group" aria-label="Preparación"><button type="button" data-v="a" aria-pressed="true">Como en el original</button><button type="button" data-v="b" aria-pressed="false">Escala de color correcta</button><button type="button" data-v="c" aria-pressed="false">Escala y recorte</button></div>
+<p class="big"><span id="prep-v"></span></p><img id="prep-img" src="images/parts-original.png" width="1161" height="479" alt="Diez piezas industriales, una por clase"><p id="prep-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>Revisar los datos.</strong> Busqué duplicados entre entrenamiento y prueba. No hay copias exactas.</li><li><strong>Poner una vara.</strong> Comparar miniaturas y copiar la etiqueta de la más parecida: 78,9 %.</li><li><strong>Reutilizar.</strong> VGG16, InceptionV3 y EfficientNetB0 describen cada imagen y un modelo simple decide qué pieza es.</li><li><strong>Construir.</strong> Una red pequeña propia, con 0,8 millones de parámetros.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Transfer learning</h3>
+<p>Una red que ya aprendió a ver bordes, texturas y formas en millones de fotos se puede reutilizar para otra tarea. Es como enseñarle a alguien que ya sabe dibujar: solo hay que explicarle lo nuevo.</p>
+</aside>
+</section>
+<section>
+<h2>Resultados</h2>
+<table class="results">
+<thead><tr><th>Modelo</th><th>Acierto en 10.000 imágenes de prueba</th></tr></thead>
+<tbody>
+<tr><td>Miniatura más parecida (referencia)</td><td class="num">78,9 %</td></tr>
+<tr><td>InceptionV3</td><td class="num">98,6 %</td></tr>
+<tr><td>VGG16</td><td class="num">99,2 %</td></tr>
+<tr><td>Red pequeña desde cero</td><td class="num">99,5 %</td></tr>
+<tr><td>EfficientNetB0</td><td class="num">99,6 %</td></tr>
+</tbody>
+</table>
+<p>Los mejores están casi empatados, así que decide el costo. EfficientNetB0 necesitó menos de 2 minutos de cómputo en CPU. La red pequeña tardó 68 minutos en entrenar, pero es unas 4 veces más rápida con cada imagen.</p>
+<figure><a href="images/parts-errors.png"><img src="images/parts-errors.png" width="1154" height="587" loading="lazy" alt="Ejemplos de piezas en las que falló el mejor modelo"></a><figcaption><strong>Cómo leerla:</strong> cada imagen muestra la pieza real y la respuesta del modelo (pred). Cometió 38 errores en 10.000, casi todos en vistas borrosas o ambiguas.</figcaption></figure>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Las imágenes de entrenamiento y prueba son renders de las mismas 10 piezas. El resultado mide qué tan bien se reconocen en renders, no en fotos reales.</li><li>El recorte depende de un fondo uniforme.</li><li>Entrené con 10.000 de las 70.000 imágenes para poder ejecutarlo en una CPU.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>Mirar primero los datos cambió todo el enfoque. La versión original trabajaba con la imagen completa y necesitaba 6,5 horas por ronda de entrenamiento, así que nunca terminó. Esta corre en unos 95 minutos en una CPU.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

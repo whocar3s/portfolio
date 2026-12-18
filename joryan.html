@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online store for Joryan Bags – Paula Paez</title>
+<meta name="description" content="Front end of an online store built with Angular and Tailwind CSS for a Colombian bag maker.">
+<link rel="alternate" hreflang="es" href="es/joryan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="joryan.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/joryan.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Online store for Joryan Bags</h1>
+<p class="kind">Real-client project in a team of five, Feb – May 2025</p>
+<p class="lede">An online store for a Colombian bag maker, from the Figma design to the cart and checkout.</p>
+<p class="stack">Angular 19, TypeScript, Tailwind CSS, Angular Material, Figma, Git</p>
+<dl class="brief"><dt>Question</dt><dd>How can a bag maker sell online, on any screen?</dd><dt>What I did</dt><dd>I built pages and components of the store and adapted them to phones, tablets and computers.</dd><dt>What I found</dt><dd>A store with a catalog, search, cart and checkout, which the team published on the web.</dd></dl>
+<section>
+<h2>The home page</h2>
+<p>The home page shows the categories, the best sellers and featured bags. On a phone, the same pieces stack in a single column.</p>
+<figure><a href="images/joryan-home.jpg"><img src="images/joryan-home.jpg" width="1741" height="1340" loading="lazy" alt="Home page of the store on a computer and on a phone"></a><figcaption>The home page on a computer (left) and on a phone (right).</figcaption></figure>
+</section>
+<section>
+<h2>A short tour</h2>
+<p>From the home page to the catalog: filtering and sorting it, opening a product, searching for another one and adding it to the cart.</p>
+<figure><video controls muted playsinline preload="none" poster="images/joryan-poster.jpg" width="1280" height="800"><source src="images/joryan-tour.mp4" type="video/mp4"></video><figcaption>The original code of the store, running with sample products. The video has no sound.</figcaption></figure>
+</section>
+<section>
+<h2>My part</h2>
+<p>We were five people. One teammate built the server and the payments; my work was on the front end:</p>
+<ul><li><strong>Pages:</strong> product, cart, checkout, purchase confirmation, user account, and terms and conditions.</li><li><strong>Catalog:</strong> the filter panel, with a price slider and categories, and the layout of the products.</li><li><strong>Search bar:</strong> suggestions that appear as you type.</li><li><strong>Responsive design:</strong> adapting the whole store, from the home page to the administration panel.</li><li><strong>Administration:</strong> improvements to the form for editing products and stock.</li></ul>
+<p>Each change went in its own Git branch and joined the project through a pull request.</p>
+</section>
+<section>
+<h2>One page, three screens</h2>
+<div class="demo">
+<h3>Try it: change the screen</h3>
+<p>This is the product page at three widths. Look at where the photo, the price and the related products go.</p>
+<div class="seg" id="dev" role="group" aria-label="Screen"><button type="button" data-v="desktop" aria-pressed="true">Computer</button><button type="button" data-v="tablet" aria-pressed="false">Tablet</button><button type="button" data-v="phone" aria-pressed="false">Phone</button></div>
+<img id="dev-img" data-base="images/" src="images/joryan-desktop.jpg" width="1280" height="1270" alt="Product page of the store"><p id="dev-msg" class="msg" aria-live="polite"></p>
+</div>
+<aside class="concept"><h3><span class="ctag">Concept</span> Responsive design</h3>
+<p>The page is the same; what changes is how its pieces are arranged. At certain widths, called breakpoints, the columns become rows. In Tailwind, a product list can be written as “one column, two from 640 pixels and four from 1,024”.</p>
+</aside>
+<figure><a href="images/joryan-phones.jpg"><img src="images/joryan-phones.jpg" width="1230" height="1500" loading="lazy" alt="Product, cart and checkout pages on a phone"></a><figcaption>Product, cart and checkout on a phone.</figcaption></figure>
+</section>
+<section>
+<h2>Two ideas behind the interface</h2>
+<aside class="concept"><h3><span class="ctag">Concept</span> Components</h3>
+<p>They are reusable pieces, like building blocks. The product card is written once and appears in the catalog and in the related products. Fixing it in one place fixes it everywhere.</p>
+</aside>
+<aside class="concept"><h3><span class="ctag">Concept</span> Loading skeletons</h3>
+<p>While the products arrive from the server, the page shows gray shapes where they will go. The wait feels shorter and nothing jumps around. They can be seen in the video when the filter changes. A teammate created them and I adjusted them to match the final layout.</p>
+</aside>
+</section>
+<section>
+<h2>What I would improve</h2>
+<ul><li>On phones, the filters take up almost a whole screen before the first product. I would put them behind a button.</li><li>At checkout, one total shows without the thousands separator. Prices should be formatted in a single place.</li><li>The store is no longer online, so this page shows it with sample data.</li></ul>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

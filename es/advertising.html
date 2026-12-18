@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicidad y ventas – Paula Paez</title>
+<meta name="description" content="Modelar cómo se relaciona la inversión en TV, radio y periódico con las ventas, y simular un mejor reparto del presupuesto.">
+<link rel="alternate" hreflang="en" href="../advertising.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../advertising.html" lang="en" hreflang="en">English</a><a href="advertising.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Publicidad y ventas</h1>
+<p class="kind">Empezó como un trabajo de clase; esta es mi versión rehecha</p>
+<p class="lede">¿En qué canal vale la pena invertir? TV, radio y periódico en 200 mercados.</p>
+<p class="stack">Python, scikit-learn, statsmodels</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿A dónde debería ir el próximo presupuesto de publicidad?</dd><dt>Qué hice</dt><dd>Comparé diez modelos y me quedé con el más simple que rindiera como el mejor.</dd><dt>Qué encontré</dt><dd>La TV y la radio se refuerzan. El periódico no aporta nada cuando ya se tienen en cuenta las otras dos.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Una empresa quiere saber cómo se relacionan sus ventas con lo que gasta en cada canal. Usé los datos clásicos Advertising: 200 mercados con su inversión en TV, radio y periódico, en miles de dólares, y sus ventas, en miles de unidades.</p>
+</section>
+<section>
+<h2>Dos ideas dentro del modelo</h2>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Rendimientos decrecientes</h3>
+<p>Los primeros mil dólares en TV venden más que los número cien. Es como regar una planta: el primer vaso ayuda mucho; el décimo, casi nada.</p>
+</aside>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Sinergia</h3>
+<p>Dos canales juntos pueden vender más que la suma de cada uno. En estos datos, la radio rinde más en los mercados que también tienen mucha TV.</p>
+</aside>
+<div class="demo">
+<h3>Pruébalo: reparte el presupuesto</h3>
+<p>Mueve la inversión y mira las ventas que predice mi modelo. Empieza en el reparto típico, que además pone 31 mil dólares en periódico. Los límites son los observados en los datos.</p>
+<label class="ctl" for="tv"><span>TV</span><output id="tv-o" for="tv"></output><input type="range" id="tv" min="1" max="300" step="1" value="154"></label>
+<label class="ctl" for="radio"><span>Radio</span><output id="radio-o" for="radio"></output><input type="range" id="radio" min="0" max="50" step="1" value="23"></label>
+<p class="big"><span id="ads-v"></span></p><div class="bar"><i id="ads-b"></i></div><p id="ads-msg" class="msg" aria-live="polite"></p><button type="button" class="btn" id="ads-best">Ver el reparto sugerido</button>
+</div>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>Mirar cada canal</strong> en sus unidades reales, sin borrar los casos raros.</li><li><strong>Guardar un examen.</strong> 40 mercados que ningún modelo ve hasta el final.</li><li><strong>Comparar diez modelos</strong> con los otros 160, desde un promedio simple hasta un Random Forest.</li><li><strong>Elegir el más simple</strong> entre los que prácticamente empatan con el mejor.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Validación cruzada</h3>
+<p>Con 200 mercados, un examen puede salir fácil o difícil por suerte. Los datos se dividen en cinco partes y cada una hace de examen por turnos. Lo repetí diez veces y promedié 50 notas.</p>
+</aside>
+<figure><a href="images/ads-models.png"><img src="images/ads-models.png" width="1500" height="731" loading="lazy" alt="Error de diez modelos en validación cruzada"></a><figcaption><strong>Cómo leerla:</strong> las barras más cortas son mejores. La línea fina muestra cuánto puede variar el resultado. El modelo elegido (azul oscuro) prácticamente empata con el Random Forest, y se puede explicar.</figcaption></figure>
+</section>
+<section>
+<h2>Resultados</h2>
+<p>En los 40 mercados nunca vistos, el modelo explica el 95 % de la variación de las ventas (R² de 0,948), con un error promedio del 6,6 %.</p>
+<p>Con un presupuesto típico de 207 mil dólares, pasar el dinero del periódico a la radio sube las ventas predichas un 21 %. Lo probaría en un grupo de mercados antes de aplicarlo en todos.</p>
+<figure><a href="images/ads-effects.png"><img src="images/ads-effects.png" width="1500" height="578" loading="lazy" alt="Ventas según la inversión en TV con tres niveles de radio, y ventas predichas para cada combinación"></a><figcaption><strong>Cómo leerla:</strong> a la izquierda, las curvas se aplanan (rendimientos decrecientes) y se separan (sinergia). A la derecha, un azul más oscuro significa más ventas.</figcaption></figure>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Son asociaciones, no efectos demostrados: nadie asignó los presupuestos al azar.</li><li>No hay información de costos, márgenes ni fechas. Vender más no siempre es ganar más.</li><li>El modelo solo es confiable dentro de los niveles de inversión observados.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>Un modelo simple que alguien pueda entender suele ser la mejor opción. El Random Forest fue un poco más preciso, pero dentro del margen de error, y no podía explicar la razón con la misma claridad.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

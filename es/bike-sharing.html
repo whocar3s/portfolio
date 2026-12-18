@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico de demanda de bicicletas – Paula Paez</title>
+<meta name="description" content="Pronóstico del alquiler de bicicletas del día siguiente en Washington D. C. con SARIMAX y LightGBM.">
+<link rel="alternate" hreflang="en" href="../bike-sharing.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../bike-sharing.html" lang="en" hreflang="en">English</a><a href="bike-sharing.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Pronóstico de demanda de bicicletas</h1>
+<p class="kind">Empezó como proyecto académico con un compañero; esta es mi versión rehecha</p>
+<p class="lede">Pronosticar cada noche cuántas bicicletas se alquilarán al día siguiente en Washington D. C.</p>
+<p class="stack">Python, pandas, statsmodels, LightGBM</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Cuántas bicicletas se van a necesitar mañana?</dd><dt>Qué hice</dt><dd>Comparé reglas simples, modelos estadísticos y machine learning con exactamente la misma pregunta.</dd><dt>Qué encontré</dt><dd>Promediar dos modelos distintos es lo que mejor funciona: un error del 10,9 % en cuatro meses.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Un operador necesita la demanda de mañana para mover bicicletas entre estaciones y organizar a su personal. Usé los datos Bike Sharing de la UCI: dos años de alquileres de Capital Bikeshare (2011 y 2012), con 17.379 registros por hora, clima y calendario.</p>
+<figure><a href="images/bike-hourly.png"><img src="images/bike-hourly.png" width="1500" height="449" loading="lazy" alt="Alquileres por hora en días laborales y en fines de semana"></a><figcaption><strong>Cómo leerla:</strong> la línea es el promedio y la franja es donde cae la mitad de los días. Entre semana se usa para ir al trabajo; el fin de semana, para pasear hacia el mediodía.</figcaption></figure>
+</section>
+<section>
+<h2>Qué mueve la demanda</h2>
+<p>Una ventaja del modelo estadístico es que se puede leer. Estos son los efectos que estimó.</p>
+<div class="demo">
+<h3>Pruébalo: cambia el clima</h3>
+<p>Mueve la temperatura y cambia el cielo. El resultado compara ese día con uno despejado de fin de semana a 20 °C, con todo lo demás igual. Usa los coeficientes de mi modelo SARIMAX.</p>
+<label class="ctl" for="temp"><span>Temperatura</span><output id="temp-o" for="temp"></output><input type="range" id="temp" min="0" max="35" step="1" value="20"></label>
+<div class="seg" id="sky" role="group" aria-label="Cielo"><button type="button" data-v="0" aria-pressed="true">Despejado</button><button type="button" data-v="-0.10" aria-pressed="false">Nublado</button><button type="button" data-v="-0.75" aria-pressed="false">Lluvia</button></div>
+<div class="seg" id="wd" role="group" aria-label="Tipo de día"><button type="button" data-v="0" aria-pressed="true">Fin de semana</button><button type="button" data-v="0.07" aria-pressed="false">Día laboral</button></div>
+<p class="big"><span id="bike-v"></span></p><div class="bar"><i id="bike-b"></i></div><p id="bike-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>La misma pregunta para todos.</strong> Cada modelo predice un día adelante y solo usa la demanda hasta el día anterior.</li><li><strong>Modelos estadísticos.</strong> ARIMA, luego SARIMA con el patrón semanal y después SARIMAX con clima y calendario.</li><li><strong>Machine learning.</strong> Un LightGBM por hora cuyas 24 predicciones se suman. Predice la demanda en relación con la última semana, porque los alquileres crecieron un 65 % en un año y los árboles no pueden predecir niveles que nunca han visto.</li><li><strong>Un único examen final.</strong> Elegí los modelos con julio y agosto de 2012 y los evalué una sola vez con los 122 días siguientes.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concepto</span> El nombre SARIMAX, por partes</h3>
+<p><strong>ARIMA</strong> predice una serie a partir de su propio pasado. La <strong>S</strong> agrega un patrón que se repite, aquí cada 7 días. La <strong>X</strong> agrega información externa, como la temperatura o los festivos.</p>
+</aside>
+</section>
+<section>
+<h2>Resultados</h2>
+<table class="results">
+<thead><tr><th>Modelo</th><th>Error (% del total de alquileres)</th></tr></thead>
+<tbody>
+<tr><td>Mismo día de la semana anterior</td><td class="num">23,3 %</td></tr>
+<tr><td>Igual que ayer</td><td class="num">16,1 %</td></tr>
+<tr><td>SARIMA</td><td class="num">15,7 %</td></tr>
+<tr><td>SARIMAX con clima y calendario</td><td class="num">13,1 %</td></tr>
+<tr><td>LightGBM</td><td class="num">11,9 %</td></tr>
+<tr><td>Promedio de LightGBM y SARIMAX</td><td class="num">10,9 %</td></tr>
+</tbody>
+</table>
+<p>El modelo combinado se equivoca en unos 620 alquileres al día.</p>
+<aside class="concept"><h3><span class="ctag">Concepto</span> ¿Por qué promediar dos modelos?</h3>
+<p>Porque fallan en direcciones distintas. En la prueba, LightGBM sobreestimó un 6 % y SARIMAX subestimó un 1 %. Cuando dos errores apuntan a lados opuestos, el promedio cancela una parte.</p>
+</aside>
+<figure><a href="images/bike-forecast.png"><img src="images/bike-forecast.png" width="1500" height="507" loading="lazy" alt="Alquileres reales y pronósticos de septiembre a diciembre de 2012"></a><figcaption><strong>Cómo leerla:</strong> cuanto más cerca esté una línea de la negra, mejor. La caída casi a cero a finales de octubre es el huracán Sandy, cuando el sistema cerró. Ningún modelo podía saberlo.</figcaption></figure>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Usé el clima observado como si fuera un pronóstico perfecto. Sin datos de clima, el error de LightGBM sube de 11,9 % a 15,2 %.</li><li>Los festivos son difíciles de predecir (cerca de 28 % de error), porque solo hay dos años de datos.</li><li>Sirve para la operación diaria, no para planear el mes: a 30 días el error está entre 19 % y 26 %.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>En la primera versión, machine learning parecía ganar por muchísimo. La comparación era injusta: ese modelo veía la hora anterior del mismo día que estaba prediciendo, mientras el estadístico pronosticaba 30 días a ciegas. Cuando todos resolvieron el mismo problema, la ventaja fue real, pero mucho menor.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

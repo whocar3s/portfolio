@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paula Paez – Data Science &amp; Machine Learning</title>
+<meta name="description" content="Portfolio of Paula Paez, Computer Science and AI engineer focused on data science, time series and computer vision.">
+<link rel="alternate" hreflang="es" href="es/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#courses">Courses</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap">
+
+<header class="hero">
+  <h1 class="name"><span class="box">Paula Paez<span class="tag">data scientist 0.99</span></span></h1>
+  <p class="lede">I build machine learning models, check that their results hold up and explain them clearly.</p>
+  <p class="intro">Computer Science and AI engineer, graduated in December 2026, focused on data science, time series and computer vision with Python and SQL. Available immediately for junior data roles and internships.</p>
+  <nav class="links" aria-label="Links">
+    <!-- When CV_Paula_Paez.pdf is in this folder, remove these comment marks:
+    <a class="btn primary" href="CV_Paula_Paez.pdf">Download CV</a>
+    -->
+    <a class="btn" href="https://www.linkedin.com/in/paula-paez-925b86222/">LinkedIn</a>
+    <a class="btn" href="mailto:2paula.paez1@gmail.com">Email</a>
+  </nav>
+</header>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="secintro">Each case study explains the problem, the method and the results without assuming you know machine learning. All of them include something to try.</p>
+  <div class="pfilter" id="pfilter" hidden>
+    <label for="pf-sel">Filter by tool or language</label>
+    <select id="pf-sel">
+      <option value="all">All projects (8)</option>
+      <optgroup label="Languages"><option value="Python">Python (7)</option><option value="SQL">SQL (1)</option><option value="TypeScript">TypeScript (1)</option></optgroup>
+      <optgroup label="Data and machine learning"><option value="pandas">pandas (5)</option><option value="scikit-learn">scikit-learn (4)</option><option value="statsmodels">statsmodels (2)</option><option value="LightGBM">LightGBM (3)</option><option value="XGBoost">XGBoost (1)</option></optgroup>
+      <optgroup label="Deep learning and vision"><option value="TensorFlow">TensorFlow (3)</option><option value="Keras">Keras (2)</option><option value="YOLOv8">YOLOv8 (1)</option></optgroup>
+      <optgroup label="Web"><option value="Angular">Angular (1)</option><option value="Tailwind CSS">Tailwind CSS (1)</option><option value="Figma">Figma (1)</option></optgroup>
+    </select>
+    <p class="msg" id="pf-msg" aria-live="polite"></p>
+  </div>
+
+  <article class="project" data-tags="Python|SQL|TensorFlow|YOLOv8">
+    <div>
+      <h3><a href="alpr.html">License plate recognition</a></h3>
+      <p class="kind">Capstone project</p>
+      <p class="stack">Python, YOLOv8, Tesseract OCR, TensorFlow Lite, SQL, REST API, Raspberry Pi</p>
+    </div>
+    <div>
+      <p>A system that finds a vehicle’s plate in an image, reads it and checks it against a database of reported vehicles.</p>
+      <p>The detector is almost perfect in validation (0.995 mAP50), and nearly 8 in 10 plates are read completely right. The model is exported to a light format for small devices.</p>
+      <p class="learn"><strong>Explained inside:</strong> object detection, OCR, mAP</p>
+      <p><a class="more" href="alpr.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|pandas|scikit-learn|LightGBM">
+    <div>
+      <h3><a href="traffic.html">Hourly traffic forecasting</a></h3>
+      <p class="kind">Academic team project, reworked</p>
+      <p class="stack">Python, pandas, scikit-learn, LightGBM</p>
+    </div>
+    <div>
+      <p>Forecasting how many vehicles will pass an interstate each hour, one day ahead.</p>
+      <p>The model has 45% less error than repeating last week’s traffic, measured on ten months it had never seen. I also found repeated rows that made my first version look better than it was.</p>
+      <p class="learn"><strong>Explained inside:</strong> data leakage, chronological validation, RMSE</p>
+      <p><a class="more" href="traffic.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|pandas|statsmodels|LightGBM">
+    <div>
+      <h3><a href="bike-sharing.html">Bike sharing demand forecasting</a></h3>
+      <p class="kind">Academic team project, reworked</p>
+      <p class="stack">Python, pandas, statsmodels, LightGBM</p>
+    </div>
+    <div>
+      <p>Forecasting each night how many bikes will be rented the next day in Washington D.C.</p>
+      <p>Combining a statistical model with machine learning gives a 10.9% error over four months of testing, less than half that of repeating the previous week.</p>
+      <p class="learn"><strong>Explained inside:</strong> SARIMAX, combining models, fair comparisons</p>
+      <p><a class="more" href="bike-sharing.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|pandas|scikit-learn|TensorFlow|Keras">
+    <div>
+      <h3><a href="industrial-parts.html">Industrial parts classification</a></h3>
+      <p class="kind">Academic project, reworked</p>
+      <p class="stack">Python, TensorFlow, Keras, scikit-learn</p>
+    </div>
+    <div>
+      <p>Recognizing 10 types of industrial parts in images.</p>
+      <p>A pretrained network reaches 99.6% on 10,000 synthetic test images. Preparing the images correctly mattered more than which network I used.</p>
+      <p class="learn"><strong>Explained inside:</strong> transfer learning, image preparation</p>
+      <p><a class="more" href="industrial-parts.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|pandas|scikit-learn|LightGBM|XGBoost">
+    <div>
+      <h3><a href="accident-severity.html">Road accident severity</a></h3>
+      <p class="kind">Academic project, reworked</p>
+      <p class="stack">Python, scikit-learn, XGBoost, LightGBM</p>
+    </div>
+    <div>
+      <p>Estimating how severe an accident is from its report.</p>
+      <p>My first results looked excellent, and they were inflated: rows from the same accident were in both training and test. The corrected model is modest as a classifier but useful for ranking, since the top 20% of records contains 52% of the fatal cases.</p>
+      <p class="learn"><strong>Explained inside:</strong> imbalanced classes, validation by groups, ranking by risk</p>
+      <p><a class="more" href="accident-severity.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|pandas|scikit-learn|statsmodels">
+    <div>
+      <h3><a href="advertising.html">Advertising and sales</a></h3>
+      <p class="kind">Academic project, reworked</p>
+      <p class="stack">Python, scikit-learn, statsmodels</p>
+    </div>
+    <div>
+      <p>Finding which advertising channel is worth the money in 200 markets.</p>
+      <p>A linear model with four parameters explains 95% of the variation in unseen markets and practically ties with a Random Forest. It suggests moving the newspaper budget to radio, as a hypothesis to test.</p>
+      <p class="learn"><strong>Explained inside:</strong> cross-validation, diminishing returns, synergy</p>
+      <p><a class="more" href="advertising.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="Python|TensorFlow|Keras">
+    <div>
+      <h3><a href="cifar10.html">Image classification on CIFAR‑10</a></h3>
+      <p class="kind">Academic project, reworked</p>
+      <p class="stack">Python, TensorFlow, Keras</p>
+    </div>
+    <div>
+      <p>Improving a neural network one change at a time and measuring what each change contributes.</p>
+      <p>Accuracy on new images went from 56% to 89% with 44% fewer parameters.</p>
+      <p class="learn"><strong>Explained inside:</strong> overfitting, ablation study</p>
+      <p><a class="more" href="cifar10.html">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="project" data-tags="TypeScript|Angular|Tailwind CSS|Figma">
+    <div>
+      <h3><a href="joryan.html">Online store for Joryan Bags</a></h3>
+      <p class="kind">Real-client project, Feb – May 2025</p>
+      <p class="stack">Angular, TypeScript, Tailwind CSS, Figma</p>
+    </div>
+    <div>
+      <p>An online store for a Colombian bag maker, with catalog, search, cart and checkout.</p>
+      <p>In a team of five from industrial engineering and AI engineering, I worked on the front end: I built pages and components from Figma designs and adapted the store to phones, tablets and computers.</p>
+      <p class="learn"><strong>Explained inside:</strong> responsive design, components</p>
+      <p><a class="more" href="joryan.html">Read the case study</a></p>
+    </div>
+  </article>
+
+</section>
+
+<section id="method">
+  <h2>How I work</h2>
+  <ol class="steps">
+    <li><h3>Look at the data first</h3><p>What does a row represent? In the <a href="accident-severity.html">accidents project</a>, the answer changed everything.</p></li>
+    <li><h3>Set a simple bar</h3><p>A model has to beat an obvious rule, such as “the same as last week” in <a href="traffic.html">traffic</a>.</p></li>
+    <li><h3>Test it honestly</h3><p>Every model in <a href="bike-sharing.html">bike sharing</a> answers the same question, with the same information about past demand.</p></li>
+    <li><h3>Choose what can be explained</h3><p>In <a href="advertising.html">advertising</a>, four parameters did as well as a Random Forest.</p></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages and databases</dt><dd>Python, SQL, relational database design, R (introductory)</dd>
+    <dt>Data and machine learning</dt><dd>pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels</dd>
+    <dt>Visualization and BI</dt><dd>Matplotlib, Seaborn, Power BI and DAX (introductory)</dd>
+    <dt>Computer vision</dt><dd>TensorFlow, Keras, transfer learning, YOLOv8, OCR with Tesseract, TensorFlow Lite</dd>
+    <dt>Cloud and tools</dt><dd>AWS, Git and GitHub, Google Colab, REST APIs, Raspberry Pi, Angular, TypeScript, Tailwind CSS, HTML and CSS</dd>
+    <dt>Languages spoken</dt><dd>Spanish (native), English (C1)</dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="when">2022 – 2026</div>
+    <div>
+      <h3>B.Eng. in Computer Science and Artificial Intelligence</h3>
+      <p class="kind">Universidad Sergio Arboleda, Bogotá. Graduated in December 2026.</p>
+      <p>The projects on this page that started at university show the areas I worked on:</p>
+      <ul>
+        <li><strong>Capstone project:</strong> <a href="alpr.html">license plate recognition</a>, which joins computer vision, databases and hardware.</li>
+        <li><strong>Predictive modeling and time series:</strong> <a href="bike-sharing.html">bikes</a>, <a href="traffic.html">traffic</a> and <a href="advertising.html">advertising</a>.</li>
+        <li><strong>Classification:</strong> <a href="accident-severity.html">road accidents</a>.</li>
+        <li><strong>Deep learning:</strong> <a href="industrial-parts.html">industrial parts</a> and <a href="cifar10.html">CIFAR‑10</a>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when">High school</div>
+    <div>
+      <h3>Academic High School Diploma, Pedagogy track</h3>
+      <p class="kind">Escuela Normal Superior María Auxiliadora, Soacha.</p>
+      <p>A teacher-training school, with a focus on pedagogy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <h2>Courses</h2>
+  <div class="cgroup">
+    <div><h3>Data engineering and databases</h3><p>Related project: <a href="alpr.html">plates checked against a database</a></p></div>
+    <ul><li><h4>AWS Data Engineer</h4><p class="kind">AWS Academy, 2025</p><p>Data engineering on Amazon’s cloud: how data is collected, stored and prepared before it is analyzed.</p></li><li><h4>Database Design</h4><p class="kind">Oracle Academy, 2024</p><p>Designing relational databases: organizing information in tables that connect to each other.</p></li></ul>
+  </div>
+  <div class="cgroup">
+    <div><h3>Analysis and visualization</h3><p>My most recent courses, to complement Python with the tools many analysis teams use.</p></div>
+    <ul><li><h4>Introduction to Power BI</h4><p class="kind">DataCamp, 2026</p><p>Interactive reports and dashboards from business data.</p></li><li><h4>Introduction to DAX in Power BI</h4><p class="kind">DataCamp, 2026</p><p>The formula language used to create calculations in Power BI.</p></li><li><h4>Introduction to R</h4><p class="kind">DataCamp, 2026</p><p>The basics of a programming language designed for statistics.</p></li></ul>
+  </div>
+  <div class="cgroup">
+    <div><h3>Python and machine learning</h3><p>Related projects: <a href="traffic.html">traffic</a> and <a href="advertising.html">advertising</a></p></div>
+    <ul><li><h4>Intro to Machine Learning</h4><p class="kind">Kaggle, 2024</p><p>First predictive models and how to check whether they work.</p></li><li><h4>Python</h4><p class="kind">Kaggle, 2024</p><p>The language I use in all the data projects on this page.</p></li></ul>
+  </div>
+  <div class="cgroup">
+    <div><h3>Web development</h3><p>Related project: <a href="joryan.html">the Joryan Bags store</a></p></div>
+    <ul><li><h4>Professional Web Development</h4><p class="kind">Código Facilito, 2022</p><p>Building websites and web applications.</p></li></ul>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="when">Jan 2026 – Apr 2026</div>
+    <div>
+      <h3>Operations Customer Expert I, Teleperformance (Capital One operation)</h3>
+      <ul><li>Handled fraud and identity verification cases following security procedures and protocols.</li><li>Reviewed customer information to resolve requests accurately, and supported customers in English.</li></ul>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when">Summer season</div>
+    <div>
+      <h3>Food &amp; Beverage, Kings Dominion (Virginia, USA)</h3>
+<p>Customer service and teamwork in an international environment, working mainly in English.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>I’m looking for a junior data science, analytics or machine learning role, or an internship.</p>
+  <p><a href="mailto:2paula.paez1@gmail.com">2paula.paez1@gmail.com</a></p>
+</section>
+
+</main>
+<footer class="wrap">© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

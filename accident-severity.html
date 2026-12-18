@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road accident severity – Paula Paez</title>
+<meta name="description" content="Estimating road accident severity with imbalanced data, and finding the leakage that inflated the first results.">
+<link rel="alternate" hreflang="es" href="es/accident-severity.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="accident-severity.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/accident-severity.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Road accident severity</h1>
+<p class="kind">Academic project, later reworked</p>
+<p class="lede">Estimating how severe an accident is from the information available when it is reported.</p>
+<p class="stack">Python, scikit-learn, XGBoost, LightGBM</p>
+<dl class="brief"><dt>Question</dt><dd>Can a report reveal which accidents are the most serious?</dd><dt>What I did</dt><dd>I discovered that the rows were not accidents but vehicles, fixed the evaluation and compared several models.</dd><dt>What I found</dt><dd>It does not classify well case by case, but it helps decide what to review first.</dd></dl>
+<section>
+<h2>The problem and the data</h2>
+<p>The dataset has 12,316 records from Addis Ababa, labeled slight, serious or fatal. Only 1.3% are fatal.</p>
+<aside class="concept"><h3><span class="ctag">Concept</span> Why 85% accuracy can be useless</h3>
+<p>About 85% of the records are slight. A model that always answers “slight” would be right 85% of the time without detecting a single serious case. With such unequal classes, what matters is how many serious cases are found.</p>
+</aside>
+</section>
+<section>
+<h2>What is a row?</h2>
+<p>The most important finding came from looking at the table. Consecutive rows shared the time and conditions, and only the vehicle changed. The 12,316 rows are about 6,500 accidents, and two out of three take up more than one row.</p>
+<p>If those rows are split at random, the same accident ends up in both training and exam. The model recognizes it instead of learning.</p>
+<figure><a href="images/accidents-leakage.png"><img src="images/accidents-leakage.png" width="979" height="363" loading="lazy" alt="Four metrics, all higher with row-by-row validation"></a><figcaption><strong>How to read it:</strong> higher bars look better, but the gray ones are inflated by repeated accidents. The blue ones are the honest result of the same model.</figcaption></figure>
+</section>
+<section>
+<h2>Step by step</h2>
+<ol><li><strong>Rebuild the accidents</strong> and keep each one entirely in training or entirely in the exam.</li><li><strong>Remove the answers.</strong> I excluded the data about casualties, because it describes the outcome.</li><li><strong>Handle the imbalance.</strong> I compared giving more weight to rare cases with creating synthetic ones. Weights worked better.</li><li><strong>Measure the doubt.</strong> With so few fatal cases, I report confidence intervals.</li></ol>
+</section>
+<section>
+<h2>Results</h2>
+<table class="results">
+<thead><tr><th>Final model, on 1,302 unseen accidents</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Macro-F1</td><td class="num">0.385 (95% CI 0.367–0.405)</td></tr>
+<tr><td>Serious cases detected</td><td class="num">29%</td></tr>
+<tr><td>Fatal cases detected as fatal</td><td class="num">0%</td></tr>
+</tbody>
+</table>
+<p>As a classifier it is weak. As a way to set priorities, it helps.</p>
+<div class="demo">
+<h3>Try it: what to review first</h3>
+<p>Suppose there is only time to review part of the reports. How many serious or fatal cases do you find? Each square is 1% of them. Real results from the test set.</p>
+<div class="seg" id="top" role="group" aria-label="Reports reviewed"><button type="button" data-v="10" aria-pressed="true">Review 10%</button><button type="button" data-v="20" aria-pressed="false">Review 20%</button><button type="button" data-v="30" aria-pressed="false">Review 30%</button></div>
+<div id="dots" aria-hidden="true"></div><p id="top-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul><li>With only 158 fatal records, no model separated fatal accidents reliably as a class of their own.</li><li>Accidents were reconstructed from consecutive rows, so a few may be grouped incorrectly.</li><li>The data comes from one city, so it may not apply elsewhere.</li></ul>
+</section>
+<section>
+<h2>What I learned</h2>
+<p>My first results looked excellent, and they were wrong twice: first because I created synthetic cases before splitting the data, then because rows of the same accident were on both sides. Now I check what a row represents before I train anything, and I treat a result that looks too good as something to investigate.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

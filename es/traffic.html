@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico de tráfico por hora – Paula Paez</title>
+<meta name="description" content="Pronóstico del tráfico por hora en la interestatal I-94 con 24 horas de anticipación, evaluado con datos futuros.">
+<link rel="alternate" hreflang="en" href="../traffic.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../traffic.html" lang="en" hreflang="en">English</a><a href="traffic.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Pronóstico de tráfico por hora</h1>
+<p class="kind">Empezó como proyecto académico en equipo; esta es mi versión rehecha</p>
+<p class="lede">Pronosticar cuántos vehículos pasarán por una autopista cada hora, con un día de anticipación.</p>
+<p class="stack">Python, pandas, scikit-learn, LightGBM</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Cuánto tráfico habrá mañana a cada hora?</dd><dt>Qué hice</dt><dd>Limpié seis años de datos, construí variables de calendario y clima, y evalué los modelos solo con datos del futuro.</dd><dt>Qué encontré</dt><dd>Un 45 % menos de error que suponer que una semana repite la anterior, y una falla oculta en mi propia primera versión.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>Una entidad de transporte planea mejor su personal, las obras y los semáforos si conoce el tráfico de mañana. Usé los datos Metro Interstate Traffic Volume de la UCI: 48.204 registros de 2012 a 2018 en la I-94, entre Minneapolis y St Paul.</p>
+<p>Los datos tenían más problemas de los que parecía. 7.629 filas eran horas repetidas, una por cada condición del clima, y faltaban 11.976 horas, incluido un vacío de unos 10 meses.</p>
+<figure><a href="images/traffic-profile.png"><img src="images/traffic-profile.png" width="1078" height="429" loading="lazy" alt="Mediana de vehículos por hora en días laborales, fines de semana y festivos"></a><figcaption><strong>Cómo leerla:</strong> cada línea es un día típico. Entre semana hay dos picos, la ida y el regreso del trabajo. Los festivos se comportan como fines de semana.</figcaption></figure>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<ol><li><strong>Limpiar.</strong> Una fila por hora. El tráfico que falta se deja vacío: no lo invento.</li><li><strong>Construir variables.</strong> Hora, día, festivos, clima y el tráfico a la misma hora de uno, dos y siete días antes.</li><li><strong>Poner una vara.</strong> La regla «igual que hace una semana» no cuesta nada. Un modelo solo sirve si la supera.</li><li><strong>Comparar.</strong> Ridge, Random Forest y LightGBM, entrenados con el 80 % más antiguo y evaluados con los últimos diez meses.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concepto</span> ¿Qué es LightGBM?</h3>
+<p>Construye cientos de árboles de decisión pequeños, uno tras otro. Un árbol hace preguntas simples, como «¿son más de las 6 a. m.?» o «¿es festivo?», y cada árbol nuevo corrige los errores de los anteriores.</p>
+</aside>
+</section>
+<section>
+<h2>Por qué la prueba importa tanto como el modelo</h2>
+<p>Para saber si un modelo funciona, se esconde una parte de los datos durante el entrenamiento y luego se usa como examen. La forma de elegir esa parte cambia la nota.</p>
+<div class="demo">
+<h3>Pruébalo: tres formas de poner el examen</h3>
+<p>Cada cuadro es una hora, en orden. Las azules son para estudiar y las amarillas son el examen. Los cuadros son un esquema; los errores son los resultados reales con el mismo Random Forest.</p>
+<div class="seg" id="split" role="group" aria-label="Tipo de partición"><button type="button" data-v="a" aria-pressed="true">Al azar, datos crudos</button><button type="button" data-v="b" aria-pressed="false">Al azar, datos limpios</button><button type="button" data-v="c" aria-pressed="false">En orden de tiempo</button></div>
+<div id="cells" aria-hidden="true"></div><p class="big"><span id="split-v"></span></p><p id="split-msg" class="msg" aria-live="polite"></p>
+</div>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Fuga de datos</h3>
+<p>Ocurre cuando el modelo ve en el entrenamiento algo que no conocería en la vida real. Es como estudiar con las respuestas del examen: la nota es excelente y no significa nada. En mi primera versión, cerca del 24 % de las filas de prueba tenía una copia exacta en el entrenamiento.</p>
+</aside>
+</section>
+<section>
+<h2>Resultados</h2>
+<table class="results">
+<thead><tr><th>Modelo</th><th>Error (RMSE, vehículos por hora)</th></tr></thead>
+<tbody>
+<tr><td>Siempre el promedio</td><td class="num">1.960</td></tr>
+<tr><td>Igual que hace una semana</td><td class="num">662</td></tr>
+<tr><td>Ridge</td><td class="num">464</td></tr>
+<tr><td>Random Forest, solo calendario y clima</td><td class="num">397</td></tr>
+<tr><td>LightGBM con todas las variables</td><td class="num">364</td></tr>
+</tbody>
+</table>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Cómo leer el RMSE</h3>
+<p>Es el tamaño típico del error, en la misma unidad de los datos. Las equivocaciones grandes pesan más que las pequeñas. Menor es mejor.</p>
+</aside>
+<p>En total, el modelo final se desvía un 6,5 % del volumen de tráfico y explica el 97 % de su variación (R² de 0,966).</p>
+<figure><a href="images/traffic-week.png"><img src="images/traffic-week.png" width="1309" height="429" loading="lazy" alt="Una semana de enero de 2018: tráfico real, modelo y regla de hace una semana"></a><figcaption><strong>Cómo leerla:</strong> lo negro es lo que pasó y lo azul, lo que el modelo predijo un día antes. El lunes 15, festivo, la regla simple (naranja) espera un día laboral normal y falla; el modelo no.</figcaption></figure>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Usé el clima observado. En un uso real sería un pronóstico, así que el error sería algo mayor.</li><li>La nieve y los festivos son los puntos débiles: los 8 peores días de la prueba tuvieron nieve.</li><li>Los mejores modelos están muy cerca entre sí y no he comprobado si las diferencias son estadísticamente significativas.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>El calendario hace casi todo el trabajo. Quitarlo sube el error en 105 vehículos por hora, mientras que quitar el clima suma 14 y quitar el tráfico pasado suma 7. Limpiar los datos y poner un examen honesto importó tanto como elegir el modelo.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

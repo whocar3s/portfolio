@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificación de imágenes con CIFAR‑10 – Paula Paez</title>
+<meta name="description" content="Mejorar una red convolucional en CIFAR‑10 de 56 % a 89 % de acierto y medir qué aporta cada cambio.">
+<link rel="alternate" hreflang="en" href="../cifar10.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Secciones"><a href="index.html#projects">Todos los proyectos</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../cifar10.html" lang="en" hreflang="en">English</a><a href="cifar10.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap case">
+<h1>Clasificación de imágenes con CIFAR‑10</h1>
+<p class="kind">Proyecto académico, rehecho después</p>
+<p class="lede">Llevar una red neuronal de 56 % a 89 % de acierto y medir qué aporta cada cambio.</p>
+<p class="stack">Python, TensorFlow, Keras</p>
+<dl class="brief"><dt>Pregunta</dt><dd>¿Por qué fallaba mi red con imágenes nuevas y cómo arreglarla?</dd><dt>Qué hice</dt><dd>Agregué una mejora a la vez y medí su efecto.</dd><dt>Qué encontré</dt><dd>La red estaba memorizando. Con un 44 % menos de parámetros y un mejor entrenamiento, pasó de 56 % a 89 %.</dd></dl>
+<section>
+<h2>El problema y los datos</h2>
+<p>CIFAR‑10 es una prueba estándar: 60.000 imágenes a color de apenas 32×32 píxeles en 10 clases, desde aviones hasta gatos.</p>
+<figure><a href="images/cifar-examples.png"><img src="images/cifar-examples.png" width="1419" height="478" loading="lazy" alt="Tres ejemplos de cada una de las diez clases"></a><figcaption><strong>Cómo leerla:</strong> cada columna es una clase. Con este tamaño, algunas imágenes son difíciles de reconocer incluso para una persona.</figcaption></figure>
+<aside class="concept"><h3><span class="ctag">Concepto</span> Sobreajuste</h3>
+<p>Es la diferencia entre memorizar y entender. Mi red original acertaba el 92 % en las imágenes que había estudiado y solo el 56 % en las nuevas. La brecha entre los dos números es la señal de alerta.</p>
+</aside>
+</section>
+<section>
+<h2>Paso a paso</h2>
+<p>Agregar un cambio a la vez muestra cuáles ayudan de verdad. Se llama estudio de ablación.</p>
+<div class="demo">
+<h3>Pruébalo: mejora la red</h3>
+<p>Avanza por los pasos y observa la brecha entre lo que estudió y lo que nunca había visto. Resultados reales del notebook.</p>
+<label class="ctl" for="step"><span>Paso</span><output id="step-o" for="step"></output><input type="range" id="step" min="0" max="6" step="1" value="0"></label>
+<p class="big small"><span id="step-t"></span></p><div class="hbars two"><div><span>Imágenes estudiadas</span><span class="bar"><i id="tr" class="alt"></i></span><b id="tr-v"></b></div><div><span>Imágenes nuevas</span><span class="bar"><i id="va"></i></span><b id="va-v"></b></div></div><p id="step-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Resultados</h2>
+<p>En el examen final de 10.000 imágenes, usado una sola vez, la red llegó a <strong>89,1 %</strong>, frente a 56,2 % de la original.</p>
+<h3>Acierto por clase</h3><div class="hbars"><div><span>Automóvil</span><span class="bar"><i style="width:95.6%"></i></span><b>95,6 %</b></div><div><span>Rana</span><span class="bar"><i style="width:94.6%"></i></span><b>94,6 %</b></div><div><span>Camión</span><span class="bar"><i style="width:94.3%"></i></span><b>94,3 %</b></div><div><span>Barco</span><span class="bar"><i style="width:93.3%"></i></span><b>93,3 %</b></div><div><span>Caballo</span><span class="bar"><i style="width:91.2%"></i></span><b>91,2 %</b></div><div><span>Ciervo</span><span class="bar"><i style="width:90.8%"></i></span><b>90,8 %</b></div><div><span>Avión</span><span class="bar"><i style="width:90.8%"></i></span><b>90,8 %</b></div><div><span>Pájaro</span><span class="bar"><i style="width:82.4%"></i></span><b>82,4 %</b></div><div><span>Perro</span><span class="bar"><i style="width:81.9%"></i></span><b>81,9 %</b></div><div><span>Gato</span><span class="bar"><i style="width:75.6%"></i></span><b>75,6 %</b></div></div>
+<p>La confusión más común es entre gatos y perros: el 9 % de los gatos se toma por perro, y el 9 % de los perros por gato.</p>
+<figure><a href="images/cifar-before-after.png"><img src="images/cifar-before-after.png" width="1192" height="409" loading="lazy" alt="Acierto en entrenamiento y validación, antes y después"></a><figcaption><strong>Cómo leerla:</strong> azul es lo que la red estudió y naranja lo que no había visto. A la izquierda se separan (memoriza); a la derecha suben juntas (aprende).</figcaption></figure>
+</section>
+<section>
+<h2>Limitaciones</h2>
+<ul><li>Cada configuración se entrenó una vez, así que diferencias de menos de un punto no son concluyentes.</li><li>Redes más grandes llegan a entre 93 % y 95 % en estos datos. La mía tiene menos de 300.000 parámetros.</li></ul>
+</section>
+<section>
+<h2>Lo que aprendí</h2>
+<p>El problema no era una red pequeña, sino una que memorizaba. Las mayores mejoras vinieron de su estructura, de mostrarle versiones variadas de cada imagen y de cómo cambia la velocidad de aprendizaje, no de hacerla más grande.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">Todos los proyectos</a><br>© 2026 Paula Paez</footer>
+<script src="../demos.js"></script>
+</body>
+</html>

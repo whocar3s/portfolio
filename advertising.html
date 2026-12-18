@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advertising and sales – Paula Paez</title>
+<meta name="description" content="Modeling how TV, radio and newspaper spending relate to sales, and simulating a better budget split.">
+<link rel="alternate" hreflang="es" href="es/advertising.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="advertising.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/advertising.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Advertising and sales</h1>
+<p class="kind">Started as a course assignment; this is my reworked version</p>
+<p class="lede">Which advertising channel is worth the money? TV, radio and newspaper in 200 markets.</p>
+<p class="stack">Python, scikit-learn, statsmodels</p>
+<dl class="brief"><dt>Question</dt><dd>Where should the next advertising budget go?</dd><dt>What I did</dt><dd>I compared ten models and kept the simplest one that performed as well as the best.</dd><dt>What I found</dt><dd>TV and radio reinforce each other. Newspaper adds nothing once they are taken into account.</dd></dl>
+<section>
+<h2>The problem and the data</h2>
+<p>A company wants to know how its sales relate to what it spends on each channel. I used the classic Advertising dataset: 200 markets with their spending on TV, radio and newspaper, in thousands of dollars, and their sales, in thousands of units.</p>
+</section>
+<section>
+<h2>Two ideas inside the model</h2>
+<aside class="concept"><h3><span class="ctag">Concept</span> Diminishing returns</h3>
+<p>The first thousand dollars on TV sell more than the hundredth. It is like water for a plant: the first glass helps a lot, the tenth hardly at all.</p>
+</aside>
+<aside class="concept"><h3><span class="ctag">Concept</span> Synergy</h3>
+<p>Two channels together can sell more than the sum of each one. In this data, radio pays off more in markets that also have a lot of TV.</p>
+</aside>
+<div class="demo">
+<h3>Try it: split the budget</h3>
+<p>Move the spending and see the sales my model predicts. It starts at the typical split, which also puts 31 thousand dollars into newspaper. The limits are the ones seen in the data.</p>
+<label class="ctl" for="tv"><span>TV</span><output id="tv-o" for="tv"></output><input type="range" id="tv" min="1" max="300" step="1" value="154"></label>
+<label class="ctl" for="radio"><span>Radio</span><output id="radio-o" for="radio"></output><input type="range" id="radio" min="0" max="50" step="1" value="23"></label>
+<p class="big"><span id="ads-v"></span></p><div class="bar"><i id="ads-b"></i></div><p id="ads-msg" class="msg" aria-live="polite"></p><button type="button" class="btn" id="ads-best">Show the suggested split</button>
+</div>
+</section>
+<section>
+<h2>Step by step</h2>
+<ol><li><strong>Look at each channel</strong> in its real units, without removing unusual cases.</li><li><strong>Keep an exam aside.</strong> 40 markets that no model sees until the end.</li><li><strong>Compare ten models</strong> with the other 160, from a simple average to a Random Forest.</li><li><strong>Choose the simplest</strong> among those that practically tie with the best.</li></ol>
+<aside class="concept"><h3><span class="ctag">Concept</span> Cross-validation</h3>
+<p>With 200 markets, one exam can be easy or hard by luck. The data is divided into five parts and each takes a turn as the exam. I repeated it ten times and averaged 50 grades.</p>
+</aside>
+<figure><a href="images/ads-models.png"><img src="images/ads-models.png" width="1500" height="721" loading="lazy" alt="Cross-validated error of ten models"></a><figcaption><strong>How to read it:</strong> shorter bars are better. The thin line shows how much the result may vary. The chosen model (dark blue) practically ties with the Random Forest, and it can be explained.</figcaption></figure>
+</section>
+<section>
+<h2>Results</h2>
+<p>On the 40 unseen markets, the model explains 95% of the variation in sales (R² 0.948), with an average error of 6.6%.</p>
+<p>With a typical budget of 207 thousand dollars, moving the newspaper money to radio raises predicted sales by 21%. I would test it in a group of markets before applying it everywhere.</p>
+<figure><a href="images/ads-effects.png"><img src="images/ads-effects.png" width="1500" height="577" loading="lazy" alt="Sales against TV spending for three radio levels, and predicted sales for each combination"></a><figcaption><strong>How to read it:</strong> on the left, the curves flatten (diminishing returns) and separate (synergy). On the right, darker blue means more sales.</figcaption></figure>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul><li>These are associations, not proven effects: nobody assigned the budgets at random.</li><li>There is no information on costs, margins or dates. More sales does not always mean more profit.</li><li>The model is only reliable within the spending levels seen in the data.</li></ul>
+</section>
+<section>
+<h2>What I learned</h2>
+<p>A simple model that someone can understand is often the better choice. The Random Forest was slightly more accurate, but within the margin of error, and it could not explain the reason as clearly.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image classification on CIFAR‑10 – Paula Paez</title>
+<meta name="description" content="Improving a convolutional network on CIFAR‑10 from 56% to 89% accuracy and measuring what each change contributes.">
+<link rel="alternate" hreflang="es" href="es/cifar10.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar wrap narrow"><nav aria-label="Sections"><a href="index.html#projects">All projects</a></nav><div class="lang" role="group" aria-label="Language"><a href="cifar10.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/cifar10.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap case">
+<h1>Image classification on CIFAR‑10</h1>
+<p class="kind">Academic project, later reworked</p>
+<p class="lede">Taking a neural network from 56% to 89% accuracy, and measuring what each change contributes.</p>
+<p class="stack">Python, TensorFlow, Keras</p>
+<dl class="brief"><dt>Question</dt><dd>Why did my network fail on new images, and how could I fix it?</dd><dt>What I did</dt><dd>I added one improvement at a time and measured its effect.</dd><dt>What I found</dt><dd>The network was memorizing. With 44% fewer parameters and better training, it went from 56% to 89%.</dd></dl>
+<section>
+<h2>The problem and the data</h2>
+<p>CIFAR‑10 is a standard benchmark: 60,000 color images of only 32×32 pixels in 10 classes, from airplanes to cats.</p>
+<figure><a href="images/cifar-examples.png"><img src="images/cifar-examples.png" width="1419" height="478" loading="lazy" alt="Three examples of each of the ten classes"></a><figcaption><strong>How to read it:</strong> each column is a class. At this size, some images are hard to recognize even for a person.</figcaption></figure>
+<aside class="concept"><h3><span class="ctag">Concept</span> Overfitting</h3>
+<p>It is the difference between memorizing and understanding. My original network got 92% on the images it had studied and only 56% on new ones. The gap between the two numbers is the warning sign.</p>
+</aside>
+</section>
+<section>
+<h2>Step by step</h2>
+<p>Adding one change at a time shows which ones really help. This is called an ablation study.</p>
+<div class="demo">
+<h3>Try it: improve the network</h3>
+<p>Go through the steps and watch the gap between what it studied and what it had never seen. Real results from the notebook.</p>
+<label class="ctl" for="step"><span>Step</span><output id="step-o" for="step"></output><input type="range" id="step" min="0" max="6" step="1" value="0"></label>
+<p class="big small"><span id="step-t"></span></p><div class="hbars two"><div><span>Studied images</span><span class="bar"><i id="tr" class="alt"></i></span><b id="tr-v"></b></div><div><span>New images</span><span class="bar"><i id="va"></i></span><b id="va-v"></b></div></div><p id="step-msg" class="msg" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<h2>Results</h2>
+<p>On the final exam of 10,000 images, used only once, the network reached <strong>89.1%</strong>, against 56.2% for the original.</p>
+<h3>Accuracy by class</h3><div class="hbars"><div><span>Automobile</span><span class="bar"><i style="width:95.6%"></i></span><b>95.6%</b></div><div><span>Frog</span><span class="bar"><i style="width:94.6%"></i></span><b>94.6%</b></div><div><span>Truck</span><span class="bar"><i style="width:94.3%"></i></span><b>94.3%</b></div><div><span>Ship</span><span class="bar"><i style="width:93.3%"></i></span><b>93.3%</b></div><div><span>Horse</span><span class="bar"><i style="width:91.2%"></i></span><b>91.2%</b></div><div><span>Deer</span><span class="bar"><i style="width:90.8%"></i></span><b>90.8%</b></div><div><span>Airplane</span><span class="bar"><i style="width:90.8%"></i></span><b>90.8%</b></div><div><span>Bird</span><span class="bar"><i style="width:82.4%"></i></span><b>82.4%</b></div><div><span>Dog</span><span class="bar"><i style="width:81.9%"></i></span><b>81.9%</b></div><div><span>Cat</span><span class="bar"><i style="width:75.6%"></i></span><b>75.6%</b></div></div>
+<p>Cats and dogs are the most common confusion: 9% of cats are taken for dogs, and 9% of dogs for cats.</p>
+<figure><a href="images/cifar-before-after.png"><img src="images/cifar-before-after.png" width="1192" height="409" loading="lazy" alt="Training and validation accuracy before and after"></a><figcaption><strong>How to read it:</strong> blue is what the network studied and orange is what it had not seen. On the left they separate (it memorizes); on the right they rise together (it learns).</figcaption></figure>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul><li>Each configuration was trained once, so differences of less than a point are not conclusive.</li><li>Larger networks reach 93 to 95% on this dataset. Mine has under 300,000 parameters.</li></ul>
+</section>
+<section>
+<h2>What I learned</h2>
+<p>The problem was not a small network but one that memorized. The largest gains came from its structure, from showing it varied versions of each image and from how the learning speed changes during training, not from making it bigger.</p>
+</section>
+</main>
+<footer class="wrap narrow"><a class="back" href="index.html#projects">All projects</a><br>© 2026 Paula Paez</footer>
+<script src="demos.js"></script>
+</body>
+</html>
