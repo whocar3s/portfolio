@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="topbar wrap"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#courses">Courses</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div></div>
+<div class="topbar wrap"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#courses">Courses</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div></div>
 <main class="wrap">
 
 <header class="hero">
@@ -24,14 +24,28 @@
     <!-- When CV_Paula_Paez.pdf is in this folder, remove these comment marks:
     <a class="btn primary" href="CV_Paula_Paez.pdf">Download CV</a>
     -->
-    <a class="btn" href="https://www.linkedin.com/in/paulaapaezrodriguez/">LinkedIn</a>
+    <a class="btn" href="https://www.linkedin.com/in/paula-paez-925b86222/">LinkedIn</a>
     <a class="btn" href="mailto:2paula.paez1@gmail.com">Email</a>
   </nav>
+  <ul class="stats">
+    <li><b>8</b><span>case studies</span></li>
+    <li><b>Python · SQL</b><span>main languages</span></li>
+    <li><b>C1</b><span>English level</span></li>
+    <li><b>Now</b><span>available to start</span></li>
+  </ul>
 </header>
 
-<section id="projects">
+
+
+
+
+
+
+<div class="tabs" id="tabs">
+<div class="tabbar" role="tablist" aria-label="Sections" hidden><button type="button" role="tab" id="tab-projects" aria-controls="projects" data-t="projects">Projects <span class="n">8</span></button><button type="button" role="tab" id="tab-experience" aria-controls="experience" data-t="experience">Experience <span class="n">2</span></button><button type="button" role="tab" id="tab-education" aria-controls="education" data-t="education">Education <span class="n">2</span></button><button type="button" role="tab" id="tab-courses" aria-controls="courses" data-t="courses">Courses <span class="n">8</span></button><button type="button" role="tab" id="tab-skills" aria-controls="skills" data-t="skills">Skills</button><button type="button" role="tab" id="tab-method" aria-controls="method" data-t="method">How I work <span class="n">4</span></button></div>
+<section id="projects" class="panel" role="tabpanel" aria-labelledby="tab-projects">
   <h2>Projects</h2>
-  <p class="secintro">Each case study explains the problem, the method and the results without assuming you know machine learning. All of them include something to try.</p>
+  <p class="secintro">Each case study explains the problem, the method and the results, and includes something to try.</p>
   <div class="pfilter" id="pfilter" hidden>
     <label for="pf-sel">Filter by tool or language</label>
     <select id="pf-sel">
@@ -43,144 +57,115 @@
     </select>
     <p class="msg" id="pf-msg" aria-live="polite"></p>
   </div>
-
-  <article class="project" data-tags="Python|SQL|TensorFlow|YOLOv8">
-    <div>
-      <h3><a href="alpr.html">License plate recognition</a></h3>
+<div class="grid">
+  <article class="project card" data-tags="Python|SQL|TensorFlow|YOLOv8">
+    <a class="thumb" href="alpr.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-alpr.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
       <p class="kind">Capstone project</p>
-      <p class="stack">Python, YOLOv8, Tesseract OCR, TensorFlow Lite, SQL, REST API, Raspberry Pi</p>
-    </div>
-    <div>
+      <h3><a href="alpr.html">License plate recognition</a></h3>
       <p>A system that finds a vehicle’s plate in an image, reads it and checks it against a database of reported vehicles.</p>
-      <p>The detector is almost perfect in validation (0.995 mAP50), and nearly 8 in 10 plates are read completely right. The model is exported to a light format for small devices.</p>
-      <p class="learn"><strong>Explained inside:</strong> object detection, OCR, mAP</p>
-      <p><a class="more" href="alpr.html">Read the case study</a></p>
+      <p class="metric"><b>0.995</b><span>plate detection (mAP50)</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>SQL</li><li>TensorFlow</li><li>YOLOv8</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|pandas|scikit-learn|LightGBM">
-    <div>
+  <article class="project card" data-tags="Python|pandas|scikit-learn|LightGBM">
+    <a class="thumb" href="traffic.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-traffic-week.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
+      <p class="kind">Academic team project, reworked</p>
       <h3><a href="traffic.html">Hourly traffic forecasting</a></h3>
-      <p class="kind">Academic team project, reworked</p>
-      <p class="stack">Python, pandas, scikit-learn, LightGBM</p>
-    </div>
-    <div>
       <p>Forecasting how many vehicles will pass an interstate each hour, one day ahead.</p>
-      <p>The model has 45% less error than repeating last week’s traffic, measured on ten months it had never seen. I also found repeated rows that made my first version look better than it was.</p>
-      <p class="learn"><strong>Explained inside:</strong> data leakage, chronological validation, RMSE</p>
-      <p><a class="more" href="traffic.html">Read the case study</a></p>
+      <p class="metric"><b>−45%</b><span>error vs. repeating last week</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|pandas|statsmodels|LightGBM">
-    <div>
-      <h3><a href="bike-sharing.html">Bike sharing demand forecasting</a></h3>
+  <article class="project card" data-tags="Python|pandas|statsmodels|LightGBM">
+    <a class="thumb" href="bike-sharing.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-bike-forecast.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
       <p class="kind">Academic team project, reworked</p>
-      <p class="stack">Python, pandas, statsmodels, LightGBM</p>
-    </div>
-    <div>
+      <h3><a href="bike-sharing.html">Bike sharing demand forecasting</a></h3>
       <p>Forecasting each night how many bikes will be rented the next day in Washington D.C.</p>
-      <p>Combining a statistical model with machine learning gives a 10.9% error over four months of testing, less than half that of repeating the previous week.</p>
-      <p class="learn"><strong>Explained inside:</strong> SARIMAX, combining models, fair comparisons</p>
-      <p><a class="more" href="bike-sharing.html">Read the case study</a></p>
+      <p class="metric"><b>10.9%</b><span>error over four months</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>pandas</li><li>statsmodels</li><li>LightGBM</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|pandas|scikit-learn|TensorFlow|Keras">
-    <div>
+  <article class="project card" data-tags="Python|pandas|scikit-learn|TensorFlow|Keras">
+    <a class="thumb" href="industrial-parts.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-parts-cropped.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
+      <p class="kind">Academic project, reworked</p>
       <h3><a href="industrial-parts.html">Industrial parts classification</a></h3>
-      <p class="kind">Academic project, reworked</p>
-      <p class="stack">Python, TensorFlow, Keras, scikit-learn</p>
-    </div>
-    <div>
       <p>Recognizing 10 types of industrial parts in images.</p>
-      <p>A pretrained network reaches 99.6% on 10,000 synthetic test images. Preparing the images correctly mattered more than which network I used.</p>
-      <p class="learn"><strong>Explained inside:</strong> transfer learning, image preparation</p>
-      <p><a class="more" href="industrial-parts.html">Read the case study</a></p>
+      <p class="metric"><b>99.6%</b><span>accuracy on 10,000 images</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>TensorFlow</li><li>Keras</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|pandas|scikit-learn|LightGBM|XGBoost">
-    <div>
+  <article class="project card" data-tags="Python|pandas|scikit-learn|LightGBM|XGBoost">
+    <a class="thumb" href="accident-severity.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-accidents-leakage.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
+      <p class="kind">Academic project, reworked</p>
       <h3><a href="accident-severity.html">Road accident severity</a></h3>
-      <p class="kind">Academic project, reworked</p>
-      <p class="stack">Python, scikit-learn, XGBoost, LightGBM</p>
-    </div>
-    <div>
       <p>Estimating how severe an accident is from its report.</p>
-      <p>My first results looked excellent, and they were inflated: rows from the same accident were in both training and test. The corrected model is modest as a classifier but useful for ranking, since the top 20% of records contains 52% of the fatal cases.</p>
-      <p class="learn"><strong>Explained inside:</strong> imbalanced classes, validation by groups, ranking by risk</p>
-      <p><a class="more" href="accident-severity.html">Read the case study</a></p>
+      <p class="metric"><b>52%</b><span>of fatal cases in the top 20% by risk</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>XGBoost</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|pandas|scikit-learn|statsmodels">
-    <div>
+  <article class="project card" data-tags="Python|pandas|scikit-learn|statsmodels">
+    <a class="thumb" href="advertising.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-ads-effects.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
+      <p class="kind">Academic project, reworked</p>
       <h3><a href="advertising.html">Advertising and sales</a></h3>
-      <p class="kind">Academic project, reworked</p>
-      <p class="stack">Python, scikit-learn, statsmodels</p>
-    </div>
-    <div>
       <p>Finding which advertising channel is worth the money in 200 markets.</p>
-      <p>A linear model with four parameters explains 95% of the variation in unseen markets and practically ties with a Random Forest. It suggests moving the newspaper budget to radio, as a hypothesis to test.</p>
-      <p class="learn"><strong>Explained inside:</strong> cross-validation, diminishing returns, synergy</p>
-      <p><a class="more" href="advertising.html">Read the case study</a></p>
+      <p class="metric"><b>0.95</b><span>R² on unseen markets</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>statsmodels</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="Python|TensorFlow|Keras">
-    <div>
-      <h3><a href="cifar10.html">Image classification on CIFAR‑10</a></h3>
+  <article class="project card" data-tags="Python|TensorFlow|Keras">
+    <a class="thumb" href="cifar10.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-cifar-examples.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
       <p class="kind">Academic project, reworked</p>
-      <p class="stack">Python, TensorFlow, Keras</p>
-    </div>
-    <div>
+      <h3><a href="cifar10.html">Image classification on CIFAR‑10</a></h3>
       <p>Improving a neural network one change at a time and measuring what each change contributes.</p>
-      <p>Accuracy on new images went from 56% to 89% with 44% fewer parameters.</p>
-      <p class="learn"><strong>Explained inside:</strong> overfitting, ablation study</p>
-      <p><a class="more" href="cifar10.html">Read the case study</a></p>
+      <p class="metric"><b>56 → 89%</b><span>accuracy on new images</span></p>
+      <ul class="chips" aria-label="Tools"><li>Python</li><li>TensorFlow</li><li>Keras</li></ul>
     </div>
   </article>
 
-  <article class="project" data-tags="TypeScript|Angular|Tailwind CSS|Figma">
-    <div>
-      <h3><a href="joryan.html">Online store for Joryan Bags</a></h3>
+  <article class="project card" data-tags="TypeScript|Angular|Tailwind CSS|Figma">
+    <a class="thumb" href="joryan.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-joryan-home.jpg" width="800" height="500" loading="lazy" alt=""></a>
+    <div class="cbody">
       <p class="kind">Real-client project, Feb – May 2025</p>
-      <p class="stack">Angular, TypeScript, Tailwind CSS, Figma</p>
-    </div>
-    <div>
+      <h3><a href="joryan.html">Online store for Joryan Bags</a></h3>
       <p>An online store for a Colombian bag maker, with catalog, search, cart and checkout.</p>
-      <p>In a team of five from industrial engineering and AI engineering, I worked on the front end: I built pages and components from Figma designs and adapted the store to phones, tablets and computers.</p>
-      <p class="learn"><strong>Explained inside:</strong> responsive design, components</p>
-      <p><a class="more" href="joryan.html">Read the case study</a></p>
+      <p class="metric"><b>3</b><span>screen sizes: phone, tablet, computer</span></p>
+      <ul class="chips" aria-label="Tools"><li>TypeScript</li><li>Angular</li><li>Tailwind CSS</li><li>Figma</li></ul>
     </div>
   </article>
 
+</div>
 </section>
-
-<section id="method">
-  <h2>How I work</h2>
-  <ol class="steps">
-    <li><h3>Look at the data first</h3><p>What does a row represent? In the <a href="accident-severity.html">accidents project</a>, the answer changed everything.</p></li>
-    <li><h3>Set a simple bar</h3><p>A model has to beat an obvious rule, such as “the same as last week” in <a href="traffic.html">traffic</a>.</p></li>
-    <li><h3>Test it honestly</h3><p>Every model in <a href="bike-sharing.html">bike sharing</a> answers the same question, with the same information about past demand.</p></li>
-    <li><h3>Choose what can be explained</h3><p>In <a href="advertising.html">advertising</a>, four parameters did as well as a Random Forest.</p></li>
-  </ol>
+<section id="experience" class="panel" role="tabpanel" aria-labelledby="tab-experience">
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="when">Jan 2026 – Apr 2026</div>
+    <div>
+      <h3>Operations Customer Expert I, Teleperformance (Capital One operation)</h3>
+      <ul><li>Handled fraud and identity verification cases following security procedures and protocols.</li><li>Reviewed customer information to resolve requests accurately, and supported customers in English.</li></ul>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when">Summer season</div>
+    <div>
+      <h3>Food &amp; Beverage, Kings Dominion (Virginia, USA)</h3>
+<p>Customer service and teamwork in an international environment, working mainly in English.</p>
+    </div>
+  </div>
 </section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages and databases</dt><dd>Python, SQL, relational database design, R (introductory)</dd>
-    <dt>Data and machine learning</dt><dd>pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels</dd>
-    <dt>Visualization and BI</dt><dd>Matplotlib, Seaborn, Power BI and DAX (introductory)</dd>
-    <dt>Computer vision</dt><dd>TensorFlow, Keras, transfer learning, YOLOv8, OCR with Tesseract, TensorFlow Lite</dd>
-    <dt>Cloud and tools</dt><dd>AWS, Git and GitHub, Google Colab, REST APIs, Raspberry Pi, Angular, TypeScript, Tailwind CSS, HTML and CSS</dd>
-    <dt>Languages spoken</dt><dd>Spanish (native), English (C1)</dd>
-  </dl>
-</section>
-
-<section id="education">
+<section id="education" class="panel" role="tabpanel" aria-labelledby="tab-education">
   <h2>Education</h2>
   <div class="entry">
     <div class="when">2022 – 2026</div>
@@ -205,8 +190,7 @@
     </div>
   </div>
 </section>
-
-<section id="courses">
+<section id="courses" class="panel" role="tabpanel" aria-labelledby="tab-courses">
   <h2>Courses</h2>
   <div class="cgroup">
     <div><h3>Data engineering and databases</h3><p>Related project: <a href="alpr.html">plates checked against a database</a></p></div>
@@ -225,24 +209,28 @@
     <ul><li><h4>Professional Web Development</h4><p class="kind">Código Facilito, 2022</p><p>Building websites and web applications.</p></li></ul>
   </div>
 </section>
+<section id="skills" class="panel" role="tabpanel" aria-labelledby="tab-skills">
+  <h2>Skills</h2>
+  <div class="skillgrid">
+    <div class="sk"><h3>Languages and databases</h3><ul class="chips"><li>Python</li><li>SQL</li><li>Relational databases</li><li>R (introductory)</li></ul></div>
+    <div class="sk"><h3>Data and machine learning</h3><ul class="chips"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>statsmodels</li></ul></div>
+    <div class="sk"><h3>Computer vision</h3><ul class="chips"><li>TensorFlow</li><li>Keras</li><li>Transfer learning</li><li>YOLOv8</li><li>Tesseract OCR</li><li>TensorFlow Lite</li></ul></div>
+    <div class="sk"><h3>Visualization and BI</h3><ul class="chips"><li>Matplotlib</li><li>Seaborn</li><li>Power BI and DAX (introductory)</li></ul></div>
+    <div class="sk"><h3>Cloud and tools</h3><ul class="chips"><li>AWS</li><li>Git</li><li>GitHub</li><li>Google Colab</li><li>REST API</li><li>Raspberry Pi</li></ul></div>
+    <div class="sk"><h3>Web</h3><ul class="chips"><li>Angular</li><li>TypeScript</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li><li>Figma</li></ul></div>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <div class="entry">
-    <div class="when">Jan 2026 – Apr 2026</div>
-    <div>
-      <h3>Operations Customer Expert I, Teleperformance (Capital One operation)</h3>
-      <ul><li>Handled fraud and identity verification cases following security procedures and protocols.</li><li>Reviewed customer information to resolve requests accurately, and supported customers in English.</li></ul>
-    </div>
-  </div>
-  <div class="entry">
-    <div class="when">Summer season</div>
-    <div>
-      <h3>Food &amp; Beverage, Kings Dominion (Virginia, USA)</h3>
-<p>Customer service and teamwork in an international environment, working mainly in English.</p>
-    </div>
   </div>
 </section>
+<section id="method" class="panel" role="tabpanel" aria-labelledby="tab-method">
+  <h2>How I work</h2>
+  <ol class="steps">
+    <li><h3>Look at the data first</h3><p>What does a row represent? In the <a href="accident-severity.html">accidents project</a>, the answer changed everything.</p></li>
+    <li><h3>Set a simple bar</h3><p>A model has to beat an obvious rule, such as “the same as last week” in <a href="traffic.html">traffic</a>.</p></li>
+    <li><h3>Test it honestly</h3><p>Every model in <a href="bike-sharing.html">bike sharing</a> answers the same question, with the same information about past demand.</p></li>
+    <li><h3>Choose what can be explained</h3><p>In <a href="advertising.html">advertising</a>, four parameters did as well as a Random Forest.</p></li>
+  </ol>
+</section>
+</div>
 
 <section id="contact" class="contact">
   <h2>Contact</h2>
