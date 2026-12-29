@@ -16,6 +16,37 @@
     fn(bs[0].dataset.v);
   }
 
+  // Home: one container whose content changes with the tabs
+  if ($('tabs')) (function () {
+    var bar = document.querySelector('.tabbar'), bs = [].slice.call(bar.querySelectorAll('[role=tab]'));
+    var ids = bs.map(function (b) { return b.dataset.t; });
+    document.documentElement.classList.add('tabs-on'); bar.hidden = false;
+    function show(id, scroll) {
+      if (ids.indexOf(id) < 0) return false;
+      bs.forEach(function (b) {
+        var on = b.dataset.t === id;
+        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.t).hidden = !on;
+        if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+      if (scroll) $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+    function go(id, scroll) { if (show(id, scroll)) history.replaceState(null, '', '#' + id); }
+    bs.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.t, false); }); });
+    bar.addEventListener('keydown', function (e) {
+      var i = bs.indexOf(document.activeElement), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !k) return;
+      var nb = bs[(i + k + bs.length) % bs.length]; go(nb.dataset.t, false); nb.focus(); e.preventDefault();
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && ids.indexOf(a.getAttribute('href').slice(1)) >= 0) { e.preventDefault(); go(a.getAttribute('href').slice(1), true); }
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+    var h = location.hash.slice(1);
+    if (!show(h, false)) show('projects', false); else setTimeout(function () { $('tabs').scrollIntoView({ block: 'start' }); }, 0);
+  })();
+
   // Home: filter projects by tool or language
   if ($('pfilter')) (function () {
     var sel = $('pf-sel'), arts = [].slice.call(document.querySelectorAll('article.project'));
