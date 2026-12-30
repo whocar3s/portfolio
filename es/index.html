@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<div class="topbar wrap"><nav aria-label="Secciones"><a href="#projects">Proyectos</a><a href="#experience">Experiencia</a><a href="#education">Estudios</a><a href="#courses">Cursos</a><a href="#skills">Habilidades</a><a href="#contact">Contacto</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../index.html" lang="en" hreflang="en">English</a><a href="index.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
-<main class="wrap">
+<div class="topbar wrap"><nav aria-label="Secciones"><a href="#start" class="brand"><i class="mark" aria-hidden="true"></i><span>Ingeniera en Ciencias de la Computación e IA</span></a><a href="#contact" class="navcta">Contacto</a></nav><div class="lang" role="group" aria-label="Idioma"><a href="../index.html" lang="en" hreflang="en">English</a><a href="index.html" lang="es" hreflang="es" aria-current="true">Español</a></div></div>
+<main class="wrap" id="start">
 
 <header class="hero">
   <h1 class="name"><span class="box">Paula Paez<span class="tag">data scientist 0,99</span></span></h1>
@@ -24,7 +24,7 @@
     <!-- Cuando CV_Paula_Paez.pdf esté en la carpeta principal, quita estas marcas de comentario:
     <a class="btn primary" href="../CV_Paula_Paez.pdf">Descargar CV</a>
     -->
-    <a class="btn" href="https://www.linkedin.com/in/paula-paez-925b86222/">LinkedIn</a>
+    <a class="btn" href="https://www.linkedin.com/in/paulaapaezrodriguez/">LinkedIn</a>
     <a class="btn" href="mailto:2paula.paez1@gmail.com">Correo</a>
   </nav>
   <ul class="stats">
@@ -233,9 +233,42 @@
 </div>
 
 <section id="contact" class="contact">
-  <h2>Contacto</h2>
-  <p>Busco un cargo junior en ciencia de datos, análisis de datos o machine learning, o una práctica profesional.</p>
-  <p><a href="mailto:2paula.paez1@gmail.com">2paula.paez1@gmail.com</a></p>
+  <div class="cbox">
+    <div class="chead">
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Disponible de inmediato</p>
+      <h2>¿Hablamos?</h2>
+      <p class="clede">Busco un cargo junior en ciencia de datos, análisis de datos o machine learning, o una práctica profesional.</p>
+      <ul class="cfacts">
+        <li><b>Ubicación</b><span>Bogotá, Colombia (GMT−5)</span></li>
+        <li><b>Idiomas</b><span>Español (nativo), inglés C1</span></li>
+        <li><b>Busco</b><span>Cargo junior o práctica</span></li>
+      </ul>
+    </div>
+    <div class="cside">
+      <div class="cmail">
+        <span class="clabel">Correo</span>
+        <a href="mailto:2paula.paez1@gmail.com" class="caddr">2paula.paez1@gmail.com</a>
+        <button type="button" class="cbtn" id="copy-mail" data-mail="2paula.paez1@gmail.com" hidden>Copiar</button>
+        <span class="cmsg" id="copy-msg" role="status" aria-live="polite"></span>
+      </div>
+      <a class="clink" href="https://www.linkedin.com/in/paulaapaezrodriguez/"><span class="ico" aria-hidden="true">in</span><span><b>LinkedIn</b><small>Ver mi perfil</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <form class="cform" id="cform" hidden>
+        <p class="clabel">Escríbeme en dos pasos</p>
+        <fieldset>
+          <legend>1. ¿De qué se trata?</legend>
+          <div class="cchips">
+            <label><input type="radio" name="why" value="job" checked><span>Un cargo junior</span></label>
+            <label><input type="radio" name="why" value="intern"><span>Una práctica</span></label>
+            <label><input type="radio" name="why" value="project"><span>Un proyecto</span></label>
+            <label><input type="radio" name="why" value="other"><span>Otra cosa</span></label>
+          </div>
+        </fieldset>
+        <label class="cfield"><span>2. Tu nombre y empresa (opcional)</span><input type="text" id="cwho" autocomplete="organization" placeholder="p. ej. Ana, Acme Datos"></label>
+        <button type="submit" class="btn primary csend">Abrir el correo →</button>
+        <p class="chint">Abre tu aplicación de correo con el asunto y un saludo ya escritos.</p>
+      </form>
+    </div>
+  </div>
 </section>
 
 </main>

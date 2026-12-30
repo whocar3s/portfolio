@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="topbar wrap"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#courses">Courses</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div></div>
-<main class="wrap">
+<div class="topbar wrap"><nav aria-label="Sections"><a href="#start" class="brand"><i class="mark" aria-hidden="true"></i><span>Computer Science &amp; AI Engineer</span></a><a href="#contact" class="navcta">Contact</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div></div>
+<main class="wrap" id="start">
 
 <header class="hero">
   <h1 class="name"><span class="box">Paula Paez<span class="tag">data scientist 0.99</span></span></h1>
@@ -24,7 +24,7 @@
     <!-- When CV_Paula_Paez.pdf is in this folder, remove these comment marks:
     <a class="btn primary" href="CV_Paula_Paez.pdf">Download CV</a>
     -->
-    <a class="btn" href="https://www.linkedin.com/in/paula-paez-925b86222/">LinkedIn</a>
+    <a class="btn" href="https://www.linkedin.com/in/paulaapaezrodriguez/">LinkedIn</a>
     <a class="btn" href="mailto:2paula.paez1@gmail.com">Email</a>
   </nav>
   <ul class="stats">
@@ -233,9 +233,42 @@
 </div>
 
 <section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>I’m looking for a junior data science, analytics or machine learning role, or an internship.</p>
-  <p><a href="mailto:2paula.paez1@gmail.com">2paula.paez1@gmail.com</a></p>
+  <div class="cbox">
+    <div class="chead">
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Available immediately</p>
+      <h2>Let’s talk</h2>
+      <p class="clede">I’m looking for a junior data science, analytics or machine learning role, or an internship.</p>
+      <ul class="cfacts">
+        <li><b>Location</b><span>Bogotá, Colombia (GMT−5)</span></li>
+        <li><b>Languages</b><span>Spanish (native), English C1</span></li>
+        <li><b>Looking for</b><span>Junior role or internship</span></li>
+      </ul>
+    </div>
+    <div class="cside">
+      <div class="cmail">
+        <span class="clabel">Email</span>
+        <a href="mailto:2paula.paez1@gmail.com" class="caddr">2paula.paez1@gmail.com</a>
+        <button type="button" class="cbtn" id="copy-mail" data-mail="2paula.paez1@gmail.com" hidden>Copy</button>
+        <span class="cmsg" id="copy-msg" role="status" aria-live="polite"></span>
+      </div>
+      <a class="clink" href="https://www.linkedin.com/in/paulaapaezrodriguez/"><span class="ico" aria-hidden="true">in</span><span><b>LinkedIn</b><small>See my profile</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <form class="cform" id="cform" hidden>
+        <p class="clabel">Write to me in two steps</p>
+        <fieldset>
+          <legend>1. What is it about?</legend>
+          <div class="cchips">
+            <label><input type="radio" name="why" value="job" checked><span>A junior role</span></label>
+            <label><input type="radio" name="why" value="intern"><span>An internship</span></label>
+            <label><input type="radio" name="why" value="project"><span>A project</span></label>
+            <label><input type="radio" name="why" value="other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <label class="cfield"><span>2. Your name and company (optional)</span><input type="text" id="cwho" autocomplete="organization" placeholder="e.g. Ana, Acme Data"></label>
+        <button type="submit" class="btn primary csend">Open the email →</button>
+        <p class="chint">Opens your email app with the subject and a first line already written.</p>
+      </form>
+    </div>
+  </div>
 </section>
 
 </main>

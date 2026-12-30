@@ -26,7 +26,7 @@
       bs.forEach(function (b) {
         var on = b.dataset.t === id;
         b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.t).hidden = !on;
-        if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (on && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = b.offsetLeft - 8;
       });
       if (scroll) $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return true;
@@ -45,6 +45,39 @@
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
     var h = location.hash.slice(1);
     if (!show(h, false)) show('projects', false); else setTimeout(function () { $('tabs').scrollIntoView({ block: 'start' }); }, 0);
+  })();
+
+  // Home: contact card (copy the address, write an email in two steps)
+  if ($('cform')) (function () {
+    var mail = '2paula.paez1@gmail.com', cp = $('copy-mail'), f = $('cform');
+    if (navigator.clipboard) {
+      cp.hidden = false;
+      cp.addEventListener('click', function () {
+        navigator.clipboard.writeText(mail).then(function () {
+          cp.textContent = t('Copied', 'Copiado'); cp.classList.add('ok'); $('copy-msg').textContent = t('Address copied.', 'Correo copiado.');
+          setTimeout(function () { cp.textContent = t('Copy', 'Copiar'); cp.classList.remove('ok'); $('copy-msg').textContent = ''; }, 2000);
+        });
+      });
+    }
+    f.hidden = false;
+    var subj = {
+      job: t('Junior data role – Paula Paez', 'Cargo junior de datos – Paula Paez'),
+      intern: t('Internship – Paula Paez', 'Práctica profesional – Paula Paez'),
+      project: t('Data project – Paula Paez', 'Proyecto de datos – Paula Paez'),
+      other: t('Hello, Paula', 'Hola, Paula')
+    };
+    var first = {
+      job: t('I saw your portfolio and would like to talk about a junior data role.', 'Vi tu portafolio y me gustaría hablar contigo sobre un cargo junior de datos.'),
+      intern: t('I saw your portfolio and would like to talk about an internship.', 'Vi tu portafolio y me gustaría hablar contigo sobre una práctica profesional.'),
+      project: t('I saw your portfolio and would like to talk about a project.', 'Vi tu portafolio y me gustaría hablar contigo sobre un proyecto.'),
+      other: t('I saw your portfolio and wanted to get in touch.', 'Vi tu portafolio y quería ponerme en contacto contigo.')
+    };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var k = f.querySelector('input[name=why]:checked').value, who = $('cwho').value.trim();
+      var body = t('Hi Paula,', 'Hola, Paula:') + '\n\n' + first[k] + '\n\n' + (who ? who : '');
+      location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(subj[k]) + '&body=' + encodeURIComponent(body);
+    });
   })();
 
   // Home: filter projects by tool or language
